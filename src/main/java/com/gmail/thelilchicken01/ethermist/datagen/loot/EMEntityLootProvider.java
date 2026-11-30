@@ -23,6 +23,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerC
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.jetbrains.annotations.NotNull;
 
+import javax.sound.midi.MetaEventListener;
 import java.util.stream.Stream;
 
 public class EMEntityLootProvider extends EntityLootSubProvider {
@@ -40,7 +41,8 @@ public class EMEntityLootProvider extends EntityLootSubProvider {
                 EMEntityTypes.GLIMMERBUG.get(),
                 EMEntityTypes.GLIMMERBUG_QUEEN.get(),
                 EMEntityTypes.ZALKUL.get(),
-                EMEntityTypes.KARAKA.get()
+                EMEntityTypes.KARAKA.get(),
+                EMEntityTypes.FORGEMASTER.get()
         );
     }
 
@@ -136,6 +138,26 @@ public class EMEntityLootProvider extends EntityLootSubProvider {
                                                 EntityPredicate.Builder.entity().subPredicate(KarakaPredicate.hasAntlers(true))
                                         )
                                 )
+                )
+        );
+
+        add(EMEntityTypes.FORGEMASTER.get(),
+                LootTable.lootTable().withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(Items.IRON_INGOT, 8, 32, 1))
+                ).withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(Items.AMETHYST_SHARD, 4, 8, 1))
+                ).withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(Items.REDSTONE, 8, 32, 1))
+                ).withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.singleDrop(EMItems.FORGEMASTER_EYE, 1))
                 )
         );
 
