@@ -417,6 +417,7 @@ public class EMCreativeTab {
                 // Misc
                 output.accept(EMItems.KARAKA_ANTLER.get());
                 output.accept(EMItems.GLIMMERBUG_PARTS.get());
+                output.accept(EMItems.FORGEMASTER_EYE.get());
 
                 // Spawn Eggs
                 output.accept(EMItems.RUNIC_SKELETON_SPAWN_EGG.get());

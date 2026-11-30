@@ -193,8 +193,10 @@ public class EMItemModelProvider extends ItemModelProvider {
         withExistingParent(EMItems.KARAKA_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(EMItems.ZALKUL_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
+        // ---------- Miscellaneous ----------
         basicItem(EMItems.GLIMMERBUG_PARTS.get());
         basicItem(EMItems.KARAKA_ANTLER.get());
+        basicItem(EMItems.FORGEMASTER_EYE.get());
 
     }
 
