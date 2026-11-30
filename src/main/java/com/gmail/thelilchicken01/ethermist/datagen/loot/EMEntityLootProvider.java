@@ -2,6 +2,7 @@ package com.gmail.thelilchicken01.ethermist.datagen.loot;
 
 import com.gmail.thelilchicken01.ethermist.block.EMBlocks;
 import com.gmail.thelilchicken01.ethermist.datagen.loot.predicates.GlimmerbugPredicate;
+import com.gmail.thelilchicken01.ethermist.datagen.loot.predicates.KarakaPredicate;
 import com.gmail.thelilchicken01.ethermist.entity.EMEntityTypes;
 import com.gmail.thelilchicken01.ethermist.item.EMItems;
 import net.minecraft.advancements.critereon.EntityPredicate;
@@ -38,7 +39,8 @@ public class EMEntityLootProvider extends EntityLootSubProvider {
                 EMEntityTypes.SIHEREK.get(),
                 EMEntityTypes.GLIMMERBUG.get(),
                 EMEntityTypes.GLIMMERBUG_QUEEN.get(),
-                EMEntityTypes.ZALKUL.get()
+                EMEntityTypes.ZALKUL.get(),
+                EMEntityTypes.KARAKA.get()
         );
     }
 
@@ -112,6 +114,28 @@ public class EMEntityLootProvider extends EntityLootSubProvider {
                                 .setRolls(ConstantValue.exactly(1.0f))
                                 .add(EMLootTableUtil.rangedDrop(Items.BONE, 0, 3, 30))
                                 .add(EMLootTableUtil.singleDrop(EMItems.WOODEN_WAND_HANDLE, 1))
+                )
+        );
+
+        add(EMEntityTypes.KARAKA.get(),
+                LootTable.lootTable().withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(EMItems.RAW_KARAKA_STEAK.get(), 1, 3, 1))
+                ).withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(Items.LEATHER, 0, 2, 1))
+                ).withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(EMItems.KARAKA_ANTLER.get(), 0, 1, 1))
+                                .when(
+                                        LootItemEntityPropertyCondition.hasProperties(
+                                                LootContext.EntityTarget.THIS,
+                                                EntityPredicate.Builder.entity().subPredicate(KarakaPredicate.hasAntlers(true))
+                                        )
+                                )
                 )
         );
 

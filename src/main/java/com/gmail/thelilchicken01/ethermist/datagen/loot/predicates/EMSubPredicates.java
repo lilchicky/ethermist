@@ -14,6 +14,9 @@ public class EMSubPredicates {
     public static final DeferredHolder<MapCodec<? extends EntitySubPredicate>, MapCodec<GlimmerbugPredicate>> GLIMMERBUG =
             EM_SUB_PREDICATES.register("glimmerbug", () -> GlimmerbugPredicate.CODEC);
 
+    public static final DeferredHolder<MapCodec<? extends EntitySubPredicate>, MapCodec<KarakaPredicate>> KARAKA =
+            EM_SUB_PREDICATES.register("karaka", () -> KarakaPredicate.CODEC);
+
     public static void register(IEventBus bus) {
         EM_SUB_PREDICATES.register(bus);
     }
