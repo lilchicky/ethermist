@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_forgemaster_heart_orb": {
+    "has_mechanical_orb": {
       "conditions": {
         "items": [
           {
-            "items": "ethermist:forgemaster_heart_orb"
+            "items": "ethermist:mechanical_orb"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_recipe": {
       "conditions": {
-        "recipe": "ethermist:wandforging_forgemaster_heart_orb"
+        "recipe": "ethermist:wandforging_mechanical_orb"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_recipe",
-      "has_forgemaster_heart_orb"
+      "has_mechanical_orb"
     ]
   ],
   "rewards": {
     "recipes": [
-      "ethermist:wandforging_forgemaster_heart_orb"
+      "ethermist:wandforging_mechanical_orb"
     ]
   }
 }

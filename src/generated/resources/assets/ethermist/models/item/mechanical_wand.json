@@ -4,6 +4,6 @@
     "layer0": "ethermist:item/wands/handles/wand_handle_base",
     "layer1": "ethermist:item/wands/handles/wand_handle_tier",
     "layer2": "ethermist:item/wands/handles/wand_handle_gems",
-    "layer3": "ethermist:item/wands/forged_heart_wand"
+    "layer3": "ethermist:item/wands/mechanical_wand"
   }
 }

@@ -365,7 +365,7 @@ public class EMCreativeTab {
                 output.accept(EMItems.WITHER_ORB.get());
                 output.accept(EMItems.LEVITATION_ORB.get());
                 output.accept(EMItems.GLIMMERBUG_ORB.get());
-                output.accept(EMItems.FORGEMASTER_HEART_ORB.get());
+                output.accept(EMItems.MECHANICAL_ORB.get());
                 output.accept(EMItems.ANCIENT_ORB.get());
 
                 // Wands
@@ -391,7 +391,7 @@ public class EMCreativeTab {
                 output.accept(EMItems.LEVITATION_WAND.get());
                 output.accept(EMItems.HEAVY_WAND.get());
                 output.accept(EMItems.GLIMMERBUG_WAND.get());
-                output.accept(EMItems.FORGED_HEART_WAND.get());
+                output.accept(EMItems.MECHANICAL_WAND.get());
                 output.accept(EMItems.ANCIENT_WAND.get());
 
                 // Tomes

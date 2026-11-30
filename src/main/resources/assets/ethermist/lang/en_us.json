@@ -328,7 +328,7 @@
   "item.ethermist.frozen_wand": "Frozen Wand",
   "item.ethermist.glass_wand": "Glass Wand",
   "item.ethermist.glimmerbug_wand": "Glimmerbug Wand",
-  "item.ethermist.forged_heart_wand": "Forged Heart Wand",
+  "item.ethermist.mechanical_wand": "Mechanical Wand",
   "item.ethermist.ancient_wand": "Ancient Wand",
 
   "item.ethermist.handle_description.line_1": "Combine with an Orb or another Wand in a",
@@ -355,8 +355,8 @@
   "item.ethermist.glass_orb.desc": "Seems delicate...",
   "item.ethermist.glimmerbug_orb": "Glimmerbug Orb",
   "item.ethermist.glimmerbug_orb.desc": "Filled with the skittering sounds of Glimmerbugs.",
-  "item.ethermist.forgemaster_heart_orb": "Forgemaster's Heart",
-  "item.ethermist.forgemaster_heart_orb.desc": "The heavy, pulsing core of the Forgemaster.",
+  "item.ethermist.mechanical_orb": "Mechanical Orb",
+  "item.ethermist.mechanical_orb.desc": "The heavy, whirring eye of the Forgemaster.",
   "item.ethermist.ancient_orb": "Ancient Orb",
   "item.ethermist.ancient_orb.desc": "Filled with the beating heart of a Warden.",
 
@@ -380,7 +380,7 @@
   "item.ethermist.frozen_shot": "Frozen Shot",
   "item.ethermist.glass_shot": "Glass Shot",
   "item.ethermist.glimmerbug_shot": "Glimmerbug Shot",
-  "item.ethermist.forgemaster_heart_shot": "Forgemaster Heart Shot",
+  "item.ethermist.mechanical_shot": "Mechanical Shot",
   "item.ethermist.ancient_shot": "Ancient Shot",
 
   "item.ethermist.forgemaster_shot": "Forgemaster Shot",
@@ -410,7 +410,7 @@
   "item.ethermist.frozen_wand.desc": "Freezes targets.",
   "item.ethermist.glass_wand.desc": "Sharp glass does extra damage, but is quite delicate.",
   "item.ethermist.glimmerbug_wand.desc": "Hitting a target summons a Glimmerbug to fight for you.",
-  "item.ethermist.forged_heart_wand.desc": "Hitting a target summons a pylon that buffs nearby allies.",
+  "item.ethermist.mechanical_wand.desc": "Hitting a target summons a pylon that buffs nearby allies.",
   "item.ethermist.ancient_wand.desc": "Deals the same damage type as a Warden's sonic boom.",
 
   "item.ethermist.wand.dyeable": "Dyeable",
@@ -419,7 +419,7 @@
   "item.ethermist.wand_handle.buff_effect": "Buffs the special effect of Wands.",
 
   "item.ethermist.glimmerbug_wand.bug_lifespan.desc": "Bug lifespan scales with wand cooldown.",
-  "item.ethermist.forged_heart_wand.pylon_lifespan.desc": "Pylon lasts for 16 seconds.",
+  "item.ethermist.mechanical_wand.pylon_lifespan.desc": "Pylon lasts for 16 seconds.",
 
   "item.ethermist.wand_handle.wooden.desc": "Handle Material: Wooden",
   "item.ethermist.wand_handle.emerald.desc": "Handle Material: Emerald",
@@ -472,6 +472,7 @@
 
   "_comment": "--------------- Miscellaneous ---------------",
   "item.ethermist.glimmerbug_parts": "Glimmerbug Parts",
+  "item.ethermist.forgemaster_eye": "Forgemaster's Eye",
   "item.ethermist.karaka_antler": "Karaka Antler",
 
   "_comment": "--------------- BASE ENCHANTMENTS ---------------",
@@ -590,7 +591,7 @@
 
   "death.attack.forgemaster_shot": "%1$s was crushed by the Forgemaster's meteors",
 
-  "death.attack.forgemaster_knockup": "%1$s smashed by the Forgemaster",
+  "death.attack.forgemaster_knockup": "%1$s was smashed by the Forgemaster",
 
   "_comment": "--------------- Effects ---------------",
   "effect.ethermist.slower_casting": "Slower Casting",

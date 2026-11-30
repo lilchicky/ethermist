@@ -374,8 +374,8 @@ public class EMWandOrbs {
                             .build()
             );
 
-    public static final DeferredHolder<WandOrb, WandOrb> FORGEMASTER_HEART =
-            EM_WAND_ORBS.register("forgemaster_heart", () ->
+    public static final DeferredHolder<WandOrb, WandOrb> MECHANICAL_ORB =
+            EM_WAND_ORBS.register("mechanical", () ->
                     new WandOrb.Builder()
                             .durabilityMult(26)
                             .enchantability(25)
@@ -386,8 +386,8 @@ public class EMWandOrbs {
                             .canIgnite(false)
                             .knockback(0.35f)
                             .cooldown(320)
-                            .shot(EMItems.FORGEMASTER_HEART_SHOT.get())
-                            .tooltip(Component.translatable("item.ethermist.forged_heart_wand.pylon_lifespan.desc").withColor(0xAAAAAA))
+                            .shot(EMItems.MECHANICAL_SHOT.get())
+                            .tooltip(Component.translatable("item.ethermist.mechanical_wand.pylon_lifespan.desc").withColor(0xAAAAAA))
                             .damageType(EMDamageTypes.FORGEMASTER_MAGIC)
                             .color(0.518f, 0.047f, 0.675f)
                             .repair(() ->

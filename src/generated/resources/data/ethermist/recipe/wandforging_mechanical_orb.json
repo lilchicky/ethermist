@@ -5,9 +5,9 @@
   },
   "result": {
     "count": 1,
-    "id": "ethermist:forged_heart_wand"
+    "id": "ethermist:mechanical_wand"
   },
   "right": {
-    "item": "ethermist:forgemaster_heart_orb"
+    "item": "ethermist:mechanical_orb"
   }
 }

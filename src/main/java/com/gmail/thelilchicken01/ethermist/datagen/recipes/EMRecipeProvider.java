@@ -2,7 +2,6 @@ package com.gmail.thelilchicken01.ethermist.datagen.recipes;
 
 import com.gmail.thelilchicken01.ethermist.Ethermist;
 import com.gmail.thelilchicken01.ethermist.block.EMBlocks;
-import com.gmail.thelilchicken01.ethermist.datagen.loot.EMBlockLootProvider;
 import com.gmail.thelilchicken01.ethermist.datagen.tags.EMTags;
 import com.gmail.thelilchicken01.ethermist.item.EMItems;
 import com.gmail.thelilchicken01.ethermist.item.wands.WandItem;
@@ -955,7 +954,7 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
         wandRecipe(output, EMItems.FROZEN_WAND.get(), EMItems.FROZEN_ORB.get());
         wandRecipe(output, EMItems.GLASS_WAND.get(), EMItems.GLASS_ORB.get());
         wandRecipe(output, EMItems.GLIMMERBUG_WAND.get(), EMItems.GLIMMERBUG_ORB.get());
-        wandRecipe(output, EMItems.FORGED_HEART_WAND.get(), EMItems.FORGEMASTER_HEART_ORB.get());
+        wandRecipe(output, EMItems.MECHANICAL_WAND.get(), EMItems.MECHANICAL_ORB.get());
         wandRecipe(output, EMItems.ANCIENT_WAND.get(), EMItems.ANCIENT_ORB.get());
 
         /*
