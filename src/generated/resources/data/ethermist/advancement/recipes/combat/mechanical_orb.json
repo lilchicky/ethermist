@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_forgemaster_eye": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ethermist:forgemaster_eye"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_orb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#ethermist:orbs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ethermist:mechanical_orb"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_forgemaster_eye",
+      "has_orb"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ethermist:mechanical_orb"
+    ]
+  }
+}

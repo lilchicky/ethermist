@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "ethermist:forgemaster_eye"
+    },
+    "b": {
+      "tag": "c:ingots/iron"
+    },
+    "c": {
+      "tag": "c:dusts/redstone"
+    },
+    "d": {
+      "tag": "ethermist:orbs"
+    }
+  },
+  "pattern": [
+    " a ",
+    "bdb",
+    " c "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ethermist:mechanical_orb"
+  }
+}

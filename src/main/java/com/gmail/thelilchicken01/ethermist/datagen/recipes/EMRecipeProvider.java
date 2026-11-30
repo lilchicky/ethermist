@@ -760,6 +760,20 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_glimmerbug_parts", has(EMItems.GLIMMERBUG_PARTS))
                 .save(output);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.IRON_INGOT, 8)
+                .requires(EMItems.FORGEMASTER_EYE.get())
+                .unlockedBy("has_forgemaster_eye", has(EMItems.FORGEMASTER_EYE))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.BUDDING_AMETHYST, 1)
+                .pattern("aaa")
+                .pattern("aba")
+                .pattern("aaa")
+                .define('b', EMItems.FORGEMASTER_EYE)
+                .define('a', Items.AMETHYST_BLOCK)
+                .unlockedBy("has_forgemaster_eye", has(EMItems.FORGEMASTER_EYE))
+                .save(output);
+
         /*
         ---------- Ores ----------
          */
@@ -904,6 +918,18 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('a', EMItems.GLIMMERBUG_PARTS)
                 .define('b', EMTags.Items.ORBS)
                 .unlockedBy("has_glimmerbug_parts", has(EMItems.GLIMMERBUG_PARTS))
+                .unlockedBy("has_orb", has(EMTags.Items.ORBS))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, EMItems.MECHANICAL_ORB, 1)
+                .pattern(" a ")
+                .pattern("bdb")
+                .pattern(" c ")
+                .define('a', EMItems.FORGEMASTER_EYE)
+                .define('b', Tags.Items.INGOTS_IRON)
+                .define('c', Tags.Items.DUSTS_REDSTONE)
+                .define('d', EMTags.Items.ORBS)
+                .unlockedBy("has_forgemaster_eye", has(EMItems.FORGEMASTER_EYE))
                 .unlockedBy("has_orb", has(EMTags.Items.ORBS))
                 .save(output);
 
