@@ -21,6 +21,8 @@ public class EMLootTables {
     public static final ResourceKey<LootTable> FORGEMASTER_RARE = chest("forgemaster_rare");
     public static final ResourceKey<LootTable> FORGEMASTER_FORGE = chest("forgemaster_forge");
     public static final ResourceKey<LootTable> FORGEMASTER_BATTLEMENTS = chest("forgemaster_battlements");
+    public static final ResourceKey<LootTable> FORGEMASTER_KITCHEN = chest("forgemaster_kitchen");
+    public static final ResourceKey<LootTable> FORGEMASTER_LIBRARY = chest("forgemaster_library");
 
     public static final ResourceKey<LootTable> STONE_RUINS_SIMPLE = chest("stone_ruins_simple");
     public static final ResourceKey<LootTable> STONE_RUINS_MEDIUM = chest("stone_ruins_medium");
