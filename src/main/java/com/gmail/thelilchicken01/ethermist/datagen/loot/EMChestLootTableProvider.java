@@ -230,6 +230,17 @@ public class EMChestLootTableProvider implements LootTableSubProvider {
         );
 
         writer.accept(
+                EMLootTables.GLIMMERBUG_COMMON,
+                LootTable.lootTable().withPool(
+                        LootPool.lootPool()
+                ).withPool(
+                        LootPool.lootPool()
+                ).withPool(
+                        LootPool.lootPool()
+                )
+        );
+
+        writer.accept(
                 EMLootTables.STONE_RUINS_SIMPLE,
                 LootTable.lootTable().withPool(
                         LootPool.lootPool()

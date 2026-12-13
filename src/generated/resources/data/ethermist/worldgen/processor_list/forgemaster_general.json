@@ -64,7 +64,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -77,7 +77,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -90,20 +90,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
-          },
-          "location_predicate": {
-            "predicate_type": "minecraft:always_true"
-          },
-          "output_state": {
-            "Name": "ethermist:etherstone_iron_ore"
-          }
-        },
-        {
-          "input_predicate": {
-            "block": "minecraft:raw_iron_block",
-            "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -116,7 +103,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -129,7 +116,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -142,7 +129,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -155,7 +142,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -168,7 +155,7 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
@@ -181,13 +168,44 @@
           "input_predicate": {
             "block": "minecraft:raw_iron_block",
             "predicate_type": "minecraft:random_block_match",
-            "probability": 0.1
+            "probability": 0.2
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
           "output_state": {
             "Name": "minecraft:gold_block"
+          }
+        }
+      ]
+    },
+    {
+      "processor_type": "minecraft:rule",
+      "rules": [
+        {
+          "input_predicate": {
+            "block": "ethermist:ancient_etherstone",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.25
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "ethermist:rich_dirt"
+          }
+        },
+        {
+          "input_predicate": {
+            "block": "ethermist:ancient_etherstone",
+            "predicate_type": "minecraft:random_block_match",
+            "probability": 0.25
+          },
+          "location_predicate": {
+            "predicate_type": "minecraft:always_true"
+          },
+          "output_state": {
+            "Name": "ethermist:crumbling_etherstone"
           }
         }
       ]

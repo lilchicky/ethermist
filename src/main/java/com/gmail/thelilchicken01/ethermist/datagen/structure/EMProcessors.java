@@ -45,7 +45,13 @@ public class EMProcessors {
 
         register(context, FORGEMASTER_GENERAL, List.of(
                 etherstoneBrickRot(0.15f, 0.05f),
-                defaultTreasureMound(Blocks.RAW_IRON_BLOCK, 0.1f),
+                defaultTreasureMound(Blocks.RAW_IRON_BLOCK, 0.2f),
+                new RuleProcessor(
+                        List.of(
+                                replace(EMBlocks.ANCIENT_ETHERSTONE.get(), EMBlocks.RICH_DIRT.get(), 0.25f),
+                                replace(EMBlocks.ANCIENT_ETHERSTONE.get(), EMBlocks.CRUMBLING_ETHERSTONE.get(), 0.25f)
+                        )
+                ),
                 new ProtectedBlockProcessor(BlockTags.FEATURES_CANNOT_REPLACE)
         ));
 
@@ -101,8 +107,6 @@ public class EMProcessors {
     }
 
     public static RuleProcessor treasureMound(Block fromBlock, List<Block> toBlocks, float chanceToUpgrade) {
-        // Replaces a block with some default collection of treasure blocks.
-        // Usually raw iron block, since some of the original blocks will remain. (hence why there is no raw iron block in this list)
         List<ProcessorRule> rules = new ArrayList<>();
 
         for (Block block : toBlocks) {
@@ -120,7 +124,6 @@ public class EMProcessors {
                 List.of(
                         EMBlocks.ETHERSTONE_COAL_ORE.get(),
                         EMBlocks.ETHERSTONE_COPPER_ORE.get(),
-                        EMBlocks.ETHERSTONE_IRON_ORE.get(),
                         Blocks.RAW_COPPER_BLOCK,
                         EMBlocks.ETHERSTONE_GOLD_ORE.get(),
                         Blocks.RAW_GOLD_BLOCK,
