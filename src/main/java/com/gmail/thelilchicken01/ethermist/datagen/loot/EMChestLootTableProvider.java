@@ -233,10 +233,24 @@ public class EMChestLootTableProvider implements LootTableSubProvider {
                 EMLootTables.GLIMMERBUG_COMMON,
                 LootTable.lootTable().withPool(
                         LootPool.lootPool()
+                                .setRolls(UniformGenerator.between(1.0f, 3.0f))
+                                .add(EMLootTableUtil.rangedDrop(EMItems.GLIMMERBUG_ABDOMEN, 3, 7, 1))
+                                .add(EMLootTableUtil.rangedDrop(Items.GLOWSTONE_DUST, 3, 6, 1))
+                                .add(EMLootTableUtil.rangedDrop(Items.GOLD_INGOT, 1, 5, 1))
                 ).withPool(
                         LootPool.lootPool()
+                                .setRolls(UniformGenerator.between(3.0f, 6.0f))
+                                .add(EMLootTableUtil.rangedDrop(Items.BONE, 5, 9, 1))
+                                .add(EMLootTableUtil.rangedDrop(EMBlocks.RICH_DIRT, 3, 10, 1))
+                                .add(EMLootTableUtil.rangedDrop(Items.GOLD_NUGGET, 2, 12, 1))
+                                .add(EMLootTableUtil.rangedDrop(EMItems.GLIMMERBUG_ABDOMEN, 3, 7, 2))
                 ).withPool(
                         LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(EMLootTableUtil.rangedDrop(Items.GOLDEN_APPLE, 1, 2, 20))
+                                .add(EMLootTableUtil.enchantedItem(Items.BOOK, 20, registries))
+                                .add(EMLootTableUtil.singleDrop(Items.GOLD_BLOCK, 20))
+                                .add(EMLootTableUtil.singleDrop(Items.ENCHANTED_GOLDEN_APPLE, 1))
                 )
         );
 

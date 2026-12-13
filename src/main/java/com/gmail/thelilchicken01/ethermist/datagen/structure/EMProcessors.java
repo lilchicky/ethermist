@@ -63,7 +63,7 @@ public class EMProcessors {
                                 replace(EMBlocks.RICH_GRASS.get(), Blocks.AIR, 0.5f)
                         )
                 ),
-                defaultTreasureMound(Blocks.RAW_IRON_BLOCK, 0.1f),
+                defaultTreasureMound(Blocks.RAW_IRON_BLOCK, 0.2f),
                 new ProtectedBlockProcessor(BlockTags.FEATURES_CANNOT_REPLACE)
         ));
 

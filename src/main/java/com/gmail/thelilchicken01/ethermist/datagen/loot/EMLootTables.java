@@ -34,6 +34,8 @@ public class EMLootTables {
     public static final ResourceKey<LootTable> TIMEWORN_PORTAL = chest("timeworn_portal");
     public static final ResourceKey<LootTable> SPARKLING_PORTAL = chest("sparkling_portal");
 
+    public static final ResourceKey<LootTable> GLIMMERBUG_COMMON = chest("glimmerbug_common");
+
     // Injections
     public static final ResourceKey<LootTable> WITCH_ORB_TO_WITCH = inject("witch_orb/witch_orb_to_witch");
     public static final ResourceKey<LootTable> WITCH_ORB_TO_PILLAGER_OUTPOST = inject("witch_orb/witch_orb_to_pillager_outpost");

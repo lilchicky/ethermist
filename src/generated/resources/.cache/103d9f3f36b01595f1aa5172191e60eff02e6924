@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T00:40:07.2147842	Registries
+// 1.21.1	2026-12-13T03:31:30.7932362	Registries
 e2913d777d5e10bfbeb4ce1362f459a592b2b4ac data/ethermist/damage_type/flame_magic_damage.json
 7cacc8ea910ab55d0ca38f6ee4ba85b4b3cb8c37 data/ethermist/damage_type/forgemaster_heart_damage.json
 f1b9b0496e2f5a9ee7a6a7f20cb5b6701489be47 data/ethermist/damage_type/forgemaster_knockup.json
@@ -218,7 +218,7 @@ e148fa2d1d3190d08dfea4c455237f78c11fe1ca data/ethermist/worldgen/placed_feature/
 674c28a1d4b3e5abd49fdc73ad31172246de3b11 data/ethermist/worldgen/placed_feature/yellow_amberwood_tree.json
 7ad2631a79f4ba033a6e2b4568664d7f517ee69e data/ethermist/worldgen/processor_list/ancient_stone_portal.json
 6b972aea60d0a52e605e23164d678ab212f64481 data/ethermist/worldgen/processor_list/forgemaster_general.json
-c739ba231e28100df0feb6076938496942b943b7 data/ethermist/worldgen/processor_list/glimmerbug_cave.json
+587e80581c1fe83decc6184b37ef556ef569b013 data/ethermist/worldgen/processor_list/glimmerbug_cave.json
 5c0ef680a8a9cb46cc00d5496cb2157750887460 data/ethermist/worldgen/processor_list/sparkling_portal.json
 ad8cd02d3fa2443d211a57cad320d56c58c282f4 data/ethermist/worldgen/processor_list/stone_portal.json
 5a8783c227ad75bb6a4cc10829c4347d14f6e03b data/ethermist/worldgen/processor_list/stone_ruins.json
