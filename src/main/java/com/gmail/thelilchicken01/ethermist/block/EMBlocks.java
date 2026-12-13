@@ -103,6 +103,7 @@ public class EMBlocks {
     public static final DeferredBlock<PressurePlateBlock> POLISHED_DUSKSHALE_PRESSURE_PLATE = registerBlock("polished_duskshale_pressure_plate", () -> new PressurePlateBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(EMBlocks.POLISHED_DUSKSHALE.get())));
     public static final DeferredBlock<ButtonBlock> POLISHED_DUSKSHALE_BUTTON = registerBlock("polished_duskshale_button", () -> new ButtonBlock(BlockSetType.STONE, 20, BlockBehaviour.Properties.ofFullCopy(EMBlocks.POLISHED_DUSKSHALE.get()).noCollission()));
     public static final DeferredBlock<WallBlock> POLISHED_DUSKSHALE_WALL = registerBlock("polished_duskshale_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(EMBlocks.POLISHED_DUSKSHALE.get())));
+    public static final DeferredBlock<Block> CHISELED_DUSKSHALE = registerBlock("chiseled_duskshale", () -> new Block(BlockBehaviour.Properties.ofFullCopy(EMBlocks.POLISHED_DUSKSHALE.get()).requiresCorrectToolForDrops()));
 
     // Rich Dirt
     public static final DeferredBlock<Block> RICH_DIRT = registerBlock("rich_dirt", RichDirt::new);

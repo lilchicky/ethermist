@@ -121,6 +121,7 @@ public class EMBlockstateProvider extends BlockStateProvider {
 
         // Polished Duskshale
         simpleBlock(EMBlocks.POLISHED_DUSKSHALE, null);
+        simpleBlock(EMBlocks.CHISELED_DUSKSHALE, null);
         stairsBlock(EMBlocks.POLISHED_DUSKSHALE_STAIRS.get(), blockTexture(EMBlocks.POLISHED_DUSKSHALE.get()));
         slabBlock(EMBlocks.POLISHED_DUSKSHALE_SLAB.get(), blockTexture(EMBlocks.POLISHED_DUSKSHALE.get()), blockTexture(EMBlocks.POLISHED_DUSKSHALE.get()));
         buttonBlock(EMBlocks.POLISHED_DUSKSHALE_BUTTON.get(), blockTexture(EMBlocks.POLISHED_DUSKSHALE.get()));

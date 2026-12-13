@@ -193,6 +193,13 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .unlockedBy("has_duskshale", has(EMBlocks.DUSKSHALE)).save(output);
         stonecutting(output, RecipeCategory.BUILDING_BLOCKS, EMBlocks.POLISHED_DUSKSHALE.get(), EMBlocks.DUSKSHALE.get(), 1);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, EMBlocks.CHISELED_DUSKSHALE.get(), 1)
+                .pattern("a")
+                .pattern("a")
+                .define('a', EMBlocks.POLISHED_DUSKSHALE_SLAB)
+                .unlockedBy("has_polished_duskshale", has(EMBlocks.POLISHED_DUSKSHALE)).save(output);
+        stonecutting(output, RecipeCategory.BUILDING_BLOCKS, EMBlocks.CHISELED_DUSKSHALE.get(), EMBlocks.POLISHED_DUSKSHALE.get(), 1);
+
         stairBuilder(EMBlocks.POLISHED_DUSKSHALE_STAIRS.get(), Ingredient.of(EMBlocks.POLISHED_DUSKSHALE))
                 .unlockedBy("has_polished_duskshale", has(EMBlocks.POLISHED_DUSKSHALE)).save(output);
         slab(output, RecipeCategory.BUILDING_BLOCKS, EMBlocks.POLISHED_DUSKSHALE_SLAB.get(), EMBlocks.POLISHED_DUSKSHALE.get());

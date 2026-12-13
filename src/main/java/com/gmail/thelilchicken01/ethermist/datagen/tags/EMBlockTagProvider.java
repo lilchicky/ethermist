@@ -61,6 +61,7 @@ public class EMBlockTagProvider extends BlockTagsProvider {
                 .add(EMBlocks.DUSKSHALE_WALL.get())
 
                 .add(EMBlocks.POLISHED_DUSKSHALE.get())
+                .add(EMBlocks.CHISELED_DUSKSHALE.get())
                 .add(EMBlocks.POLISHED_DUSKSHALE_STAIRS.get())
                 .add(EMBlocks.POLISHED_DUSKSHALE_SLAB.get())
                 .add(EMBlocks.POLISHED_DUSKSHALE_WALL.get())
@@ -320,6 +321,7 @@ public class EMBlockTagProvider extends BlockTagsProvider {
                 .add(EMBlocks.POLISHED_WITCHSTONE.get())
                 .add(EMBlocks.POLISHED_DAWNMARL.get())
                 .add(EMBlocks.POLISHED_DUSKSHALE.get())
+                .add(EMBlocks.CHISELED_DUSKSHALE.get())
                 .add(EMBlocks.ANCIENT_ETHERSTONE_BRICKS.get())
                 .add(EMBlocks.SPARKLING_SANDSTONE_BRICKS.get())
                 .add(EMBlocks.POLISHED_TIMEWORN_SANDSTONE.get());

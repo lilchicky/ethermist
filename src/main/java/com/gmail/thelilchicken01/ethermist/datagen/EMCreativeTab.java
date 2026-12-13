@@ -201,6 +201,7 @@ public class EMCreativeTab {
                 output.accept(EMBlocks.DUSKSHALE_WALL);
 
                 // Polished Duskshale
+                output.accept(EMBlocks.CHISELED_DUSKSHALE);
                 output.accept(EMBlocks.POLISHED_DUSKSHALE);
                 output.accept(EMBlocks.POLISHED_DUSKSHALE_STAIRS);
                 output.accept(EMBlocks.POLISHED_DUSKSHALE_SLAB);

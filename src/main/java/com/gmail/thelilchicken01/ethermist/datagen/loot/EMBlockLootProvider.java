@@ -112,6 +112,7 @@ public class EMBlockLootProvider extends BlockLootSubProvider {
 
         // Polished Duskshale
         dropSelf(EMBlocks.POLISHED_DUSKSHALE.get());
+        dropSelf(EMBlocks.CHISELED_DUSKSHALE.get());
         dropSelf(EMBlocks.POLISHED_DUSKSHALE_STAIRS.get());
         add(EMBlocks.POLISHED_DUSKSHALE_SLAB.get(),
                 block -> createSlabItemTable(EMBlocks.POLISHED_DUSKSHALE_SLAB.get()));
