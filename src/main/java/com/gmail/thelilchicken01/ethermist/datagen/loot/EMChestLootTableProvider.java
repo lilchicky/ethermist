@@ -27,7 +27,7 @@ public class EMChestLootTableProvider implements LootTableSubProvider {
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> writer) {
         writer.accept(
-                EMLootTables.FORGEMASTER_GENERIC,
+                EMLootTables.FORGEMASTER_COMMON,
                 LootTable.lootTable().withPool(
                         LootPool.lootPool()
                                 .setRolls(UniformGenerator.between(1.0f, 4.0f))

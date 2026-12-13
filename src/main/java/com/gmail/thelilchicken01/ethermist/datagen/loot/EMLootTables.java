@@ -16,7 +16,11 @@ public class EMLootTables {
     private static final Set<ResourceKey<LootTable>> IMMUTABLE_LOCATIONS = Collections.unmodifiableSet(LOCATIONS);
 
     // Chests
-    public static final ResourceKey<LootTable> FORGEMASTER_GENERIC = chest("forgemaster_generic");
+    public static final ResourceKey<LootTable> FORGEMASTER_COMMON = chest("forgemaster_common");
+    public static final ResourceKey<LootTable> FORGEMASTER_UNCOMMON = chest("forgemaster_uncommon");
+    public static final ResourceKey<LootTable> FORGEMASTER_RARE = chest("forgemaster_rare");
+    public static final ResourceKey<LootTable> FORGEMASTER_FORGE = chest("forgemaster_forge");
+    public static final ResourceKey<LootTable> FORGEMASTER_BATTLEMENTS = chest("forgemaster_battlements");
 
     public static final ResourceKey<LootTable> STONE_RUINS_SIMPLE = chest("stone_ruins_simple");
     public static final ResourceKey<LootTable> STONE_RUINS_MEDIUM = chest("stone_ruins_medium");
