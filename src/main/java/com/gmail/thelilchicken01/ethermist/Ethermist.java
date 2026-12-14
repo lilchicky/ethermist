@@ -92,17 +92,14 @@ public class Ethermist {
         EMItems.register(bus);
         EMMenuTypes.register(bus);
         EMDataComponents.register(bus);
-        LOGGER.info("Successfully registered Ethermist items");
 
         EMParticleTypes.register(bus);
-        LOGGER.info("Successfully registered Ethermist particles");
 
         EMTrunkPlacerType.register(bus);
         EMFoliagePlacerType.register(bus);
         EMPOIs.register(bus);
         EMTreeDecorators.register(bus);
         EMFeatures.register(bus);
-        LOGGER.info("Successfully registered Ethermist world generation features");
 
         EMRecipeRegistration.register(bus);
         EMSubPredicates.register(bus);
@@ -124,6 +121,8 @@ public class Ethermist {
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, EMConfig.SPEC);
+
+        LOGGER.info("The Ethermist awakens");
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -164,13 +163,6 @@ public class Ethermist {
                 .sync(true)
                 .defaultKey(ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "empty")));
 
-    }
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        LOGGER.info("The Ethermist awakens");
     }
 
     @SubscribeEvent
