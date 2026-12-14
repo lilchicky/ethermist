@@ -687,5 +687,7 @@
   "biome.ethermist.sparkling_beach": "Sparkling Beach",
   "biome.ethermist.timeworn_desert": "Timeworn Desert",
   "biome.ethermist.twisting_river": "Twisting River",
-  "biome.ethermist.windy_peaks": "Windy Peaks"
+  "biome.ethermist.windy_peaks": "Windy Peaks",
+
+  "dimension.ethermist.ethermist": "The Ethermist"
 }
