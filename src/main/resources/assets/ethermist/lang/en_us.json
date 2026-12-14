@@ -666,5 +666,26 @@
   "advancements.ethermist.find_orb.description": "Find or craft a wand Orb",
 
   "advancements.ethermist.find_handle.title": "Something to hold onto",
-  "advancements.ethermist.find_handle.description": "Find or craft a wand Handle"
+  "advancements.ethermist.find_handle.description": "Find or craft a wand Handle",
+
+  "_comment": "--------------- ENTITIES ---------------",
+  "biome.ethermist.abyssal_depths": "Abyssal Depths",
+  "biome.ethermist.abyssal_flats": "Abyssal Flats",
+  "biome.ethermist.amberwood_grove": "Amberwood Grove",
+  "biome.ethermist.amethyst_gardens": "Amethyst Gardens",
+  "biome.ethermist.ancient_fields": "Ancient Fields",
+  "biome.ethermist.ancient_forest": "Ancient Forest",
+  "biome.ethermist.blooming_meadows": "Blooming Meadows",
+  "biome.ethermist.burning_crags": "Burning Crags",
+  "biome.ethermist.eroded_beach": "Eroded Beach",
+  "biome.ethermist.forgotten_ocean": "Forgotten Ocean",
+  "biome.ethermist.frostpine_forest": "Frostpine Forest",
+  "biome.ethermist.frozen_expanse": "Frozen Expanse",
+  "biome.ethermist.glimmering_ancient_forest": "Glimmering Ancient Forest",
+  "biome.ethermist.slimy_forest": "Slimy Forest",
+  "biome.ethermist.slimy_swamp": "Slimy Swamp",
+  "biome.ethermist.sparkling_beach": "Sparkling Beach",
+  "biome.ethermist.timeworn_desert": "Timeworn Desert",
+  "biome.ethermist.twisting_river": "Twisting River",
+  "biome.ethermist.windy_peaks": "Windy Peaks"
 }
