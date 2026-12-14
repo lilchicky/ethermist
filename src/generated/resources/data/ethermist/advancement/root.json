@@ -1,10 +1,18 @@
 {
   "criteria": {
-    "on_join": {
-      "trigger": "minecraft:tick"
+    "orb": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#ethermist:orbs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "display": {
+    "announce_to_chat": false,
     "background": "ethermist:textures/block/ancient_etherstone/ancient_etherstone.png",
     "description": {
       "translate": "advancements.ethermist.root.description"
@@ -13,13 +21,14 @@
       "count": 1,
       "id": "ethermist:rich_grass_block"
     },
+    "show_toast": false,
     "title": {
       "translate": "advancements.ethermist.root.title"
     }
   },
   "requirements": [
     [
-      "on_join"
+      "orb"
     ]
   ],
   "sends_telemetry_event": true

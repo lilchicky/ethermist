@@ -3,18 +3,18 @@ package com.gmail.thelilchicken01.ethermist.datagen;
 import com.gmail.thelilchicken01.ethermist.Ethermist;
 import com.gmail.thelilchicken01.ethermist.block.EMBlocks;
 import com.gmail.thelilchicken01.ethermist.datagen.tags.EMTags;
+import com.gmail.thelilchicken01.ethermist.entity.EMEntityTypes;
 import com.gmail.thelilchicken01.ethermist.item.EMItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.PlayerTrigger;
+import net.minecraft.advancements.critereon.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
@@ -42,32 +42,66 @@ public class EMAdvancements extends AdvancementProvider {
         @Override
         public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver, ExistingFileHelper existingFileHelper) {
 
-            // Root
+            // Root (get orb)
             AdvancementHolder root = Advancement.Builder.advancement()
                     .display(
-                            new ItemStack(EMBlocks.RICH_GRASS_BLOCK.asItem()),
-                            Component.translatable("advancements.ethermist.root.title"),
-                            Component.translatable("advancements.ethermist.root.description"),
-                            ResourceLocation.fromNamespaceAndPath(
-                                    Ethermist.MODID,
-                                    "textures/block/ancient_etherstone/ancient_etherstone.png"
-                            ),
+                            EMBlocks.RICH_GRASS_BLOCK,
+                            title("root"),
+                            description("root"),
+                            mod("textures/block/ancient_etherstone/ancient_etherstone.png"),
+                            AdvancementType.TASK,
+                            false,
+                            false,
+                            false
+                    )
+                    .addCriterion("orb", InventoryChangeTrigger.TriggerInstance.hasItems(
+                            ItemPredicate.Builder.item().of(EMTags.Items.ORBS)
+                    ))
+                    .save(saver, mod("root"), existingFileHelper);
+
+            // Get handle
+            AdvancementHolder has_handle = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(
+                            EMItems.WOODEN_WAND_HANDLE,
+                            title("has_handle"),
+                            description("has_handle"),
+                            null,
                             AdvancementType.TASK,
                             true,
                             true,
                             false
                     )
-                    .addCriterion("on_join", PlayerTrigger.TriggerInstance.tick())
-                    .requirements(AdvancementRequirements.allOf(List.of("on_join")))
-                    .save(saver, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "root"), existingFileHelper);
+                    .addCriterion("handle", InventoryChangeTrigger.TriggerInstance.hasItems(
+                            ItemPredicate.Builder.item().of(EMTags.Items.HANDLES)
+                    ))
+                    .save(saver, mod("has_handle"), existingFileHelper);
 
-            // Find Orb
-            AdvancementHolder orb = Advancement.Builder.advancement()
-                    .parent(AdvancementSubProvider.createPlaceholder(root.toString()))
+            // Get wand
+            AdvancementHolder has_wand = Advancement.Builder.advancement()
+                    .parent(has_handle)
                     .display(
-                            new ItemStack(EMItems.DULL_ORB.get()),
-                            Component.translatable("advancements.ethermist.find_orb.title"),
-                            Component.translatable("advancements.ethermist.find_orb.description"),
+                            EMItems.DULL_WAND,
+                            title("has_wand"),
+                            description("has_wand"),
+                            null,
+                            AdvancementType.TASK,
+                            true,
+                            true,
+                            false
+                    )
+                    .addCriterion("has_wand", InventoryChangeTrigger.TriggerInstance.hasItems(
+                            ItemPredicate.Builder.item().of(EMTags.Items.WANDS)
+                    ))
+                    .save(saver, mod("has_wand"), existingFileHelper);
+
+            // Enter ethermist
+            AdvancementHolder enter_ethermist = Advancement.Builder.advancement()
+                    .parent(has_wand)
+                    .display(
+                            new ItemStack(EMBlocks.ETHERSTONE_BRICKS.asItem()),
+                            title("enter_ethermist"),
+                            description("enter_ethermist"),
                             null,
                             AdvancementType.TASK,
                             true,
@@ -75,40 +109,61 @@ public class EMAdvancements extends AdvancementProvider {
                             false
                     )
                     .addCriterion(
-                            "find_orb",
-                            InventoryChangeTrigger.TriggerInstance.hasItems(
-                                    ItemPredicate.Builder.item()
-                                            .of(EMTags.Items.ORBS)
-                                            .build()
-                            )
+                            "enter_ethermist",
+                            ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(Ethermist.ETHERMIST)
                     )
-                    .requirements(AdvancementRequirements.allOf(List.of("find_orb")))
-                    .save(saver, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "find_orb"), existingFileHelper);
+                    .save(saver, mod("enter_ethermist"), existingFileHelper);
 
-            // Find Handle
-            AdvancementHolder handle = Advancement.Builder.advancement()
-                    .parent(AdvancementSubProvider.createPlaceholder(orb.toString()))
+            // Kill Forgemaster
+            AdvancementHolder kill_forgemaster = Advancement.Builder.advancement()
+                    .parent(enter_ethermist)
                     .display(
-                            new ItemStack(EMItems.WOODEN_WAND_HANDLE.get()),
-                            Component.translatable("advancements.ethermist.find_handle.title"),
-                            Component.translatable("advancements.ethermist.find_handle.description"),
+                            new ItemStack(EMItems.FORGEMASTER_EYE.get()),
+                            title("kill_forgemaster"),
+                            description("kill_forgemaster"),
                             null,
-                            AdvancementType.TASK,
+                            AdvancementType.CHALLENGE,
                             true,
                             true,
                             false
                     )
                     .addCriterion(
-                            "find_handle",
-                            InventoryChangeTrigger.TriggerInstance.hasItems(
-                                    ItemPredicate.Builder.item()
-                                            .of(EMTags.Items.HANDLES)
-                                            .build()
-                            )
+                            "kill_forgemaster",
+                            KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(EMEntityTypes.FORGEMASTER.get()))
                     )
-                    .requirements(AdvancementRequirements.allOf(List.of("find_handle")))
-                    .save(saver, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "find_handle"), existingFileHelper);
+                    .save(saver, mod("kill_forgemaster"), existingFileHelper);
 
+            // Kill Glimmerbug Queen
+            AdvancementHolder kill_glimmerbug_queen = Advancement.Builder.advancement()
+                    .parent(enter_ethermist)
+                    .display(
+                            new ItemStack(EMItems.GLIMMERBUG_PARTS.get()),
+                            title("kill_glimmerbug_queen"),
+                            description("kill_glimmerbug_queen"),
+                            null,
+                            AdvancementType.CHALLENGE,
+                            true,
+                            true,
+                            false
+                    )
+                    .addCriterion(
+                            "kill_glimmerbug_queen",
+                            KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(EMEntityTypes.GLIMMERBUG_QUEEN.get()))
+                    )
+                    .save(saver, mod("kill_glimmerbug_queen"), existingFileHelper);
+
+        }
+
+        private ResourceLocation mod(String key) {
+            return ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, key);
+        }
+
+        private Component title(String key) {
+            return Component.translatable("advancements.ethermist." + key + ".title");
+        }
+
+        private Component description(String key) {
+            return Component.translatable("advancements.ethermist." + key + ".description");
         }
     }
 }

@@ -1,0 +1,29 @@
+{
+  "parent": "ethermist:has_wand",
+  "criteria": {
+    "enter_ethermist": {
+      "conditions": {
+        "to": "ethermist:ethermist"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ethermist.enter_ethermist.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "ethermist:etherstone_bricks"
+    },
+    "title": {
+      "translate": "advancements.ethermist.enter_ethermist.title"
+    }
+  },
+  "requirements": [
+    [
+      "enter_ethermist"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,11 +1,11 @@
 {
-  "parent": "ethermist:find_orb",
+  "parent": "ethermist:has_handle",
   "criteria": {
-    "find_handle": {
+    "has_wand": {
       "conditions": {
         "items": [
           {
-            "items": "#ethermist:handles"
+            "items": "#ethermist:wands"
           }
         ]
       },
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.ethermist.find_handle.description"
+      "translate": "advancements.ethermist.has_wand.description"
     },
     "icon": {
       "count": 1,
-      "id": "ethermist:wooden_wand_handle"
+      "id": "ethermist:dull_wand"
     },
     "title": {
-      "translate": "advancements.ethermist.find_handle.title"
+      "translate": "advancements.ethermist.has_wand.title"
     }
   },
   "requirements": [
     [
-      "find_handle"
+      "has_wand"
     ]
   ],
   "sends_telemetry_event": true

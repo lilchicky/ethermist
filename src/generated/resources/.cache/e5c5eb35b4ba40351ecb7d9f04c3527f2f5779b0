@@ -1,4 +1,7 @@
-// 1.21.1	2025-10-11T22:03:21.3994338	Advancements
-b363881f888c43e3b301281ffe3d349c12b3a184 data/ethermist/advancement/find_handle.json
-f009f0e404b4fc7e811618a4a690b5ac2e0cdc00 data/ethermist/advancement/find_orb.json
-9dc36dd44cd4f626d2bccddced472277b7fe6f06 data/ethermist/advancement/root.json
+// 1.21.1	2026-12-13T20:56:04.2337536	Advancements
+3c9883f933829ac0f0835e966234408d81e01e2e data/ethermist/advancement/enter_ethermist.json
+ed12ae465377247832d1271cd99b3bfbed096eb8 data/ethermist/advancement/has_handle.json
+31be77b1a81e665b504bfe0524ecec9073695a15 data/ethermist/advancement/has_wand.json
+9f9abc5657533e865785c357d38c0811c36d1c58 data/ethermist/advancement/kill_forgemaster.json
+2b40f96152d53741c0f900e900d0de70f270cb4d data/ethermist/advancement/kill_glimmerbug_queen.json
+f6432ca2297b7c357194add27af43ef530b6e898 data/ethermist/advancement/root.json

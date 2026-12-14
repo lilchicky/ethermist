@@ -1,0 +1,38 @@
+{
+  "parent": "ethermist:enter_ethermist",
+  "criteria": {
+    "kill_glimmerbug_queen": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "ethermist:glimmerbug_queen"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.ethermist.kill_glimmerbug_queen.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "ethermist:glimmerbug_parts"
+    },
+    "title": {
+      "translate": "advancements.ethermist.kill_glimmerbug_queen.title"
+    }
+  },
+  "requirements": [
+    [
+      "kill_glimmerbug_queen"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

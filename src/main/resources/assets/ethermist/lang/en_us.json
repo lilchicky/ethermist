@@ -659,14 +659,23 @@
   "subtitles.block.chronothorn.rewind": "Chronothorn Rewind",
 
   "_comment": "--------------- Advancments ---------------",
-  "advancements.ethermist.root.title": "Ethermist",
-  "advancements.ethermist.root.description": "A world of magic",
+  "advancements.ethermist.root.title": "The Ethermist",
+  "advancements.ethermist.root.description": "You've found an orb, what does it do?",
 
-  "advancements.ethermist.find_orb.title": "A ball of power",
-  "advancements.ethermist.find_orb.description": "Find or craft a wand Orb",
+  "advancements.ethermist.has_handle.title": "Something to Hold Onto",
+  "advancements.ethermist.has_handle.description": "Find or craft a Wand Handle",
 
-  "advancements.ethermist.find_handle.title": "Something to hold onto",
-  "advancements.ethermist.find_handle.description": "Find or craft a wand Handle",
+  "advancements.ethermist.has_wand.title": "Lets Get Magical!",
+  "advancements.ethermist.has_wand.description": "Combine a handle and an orb in a Wandforging Table to craft a wand",
+
+  "advancements.ethermist.enter_ethermist.title": "Enter the Ethermist",
+  "advancements.ethermist.enter_ethermist.description": "Ignite a portal to the Ethermist, found in the Overworld, with a wand, and step through it",
+
+  "advancements.ethermist.kill_forgemaster.title": "Mechanical Doom",
+  "advancements.ethermist.kill_forgemaster.description": "Defeat the Forgemaster, residing in his castle",
+
+  "advancements.ethermist.kill_glimmerbug_queen.title": "Into the Nest",
+  "advancements.ethermist.kill_glimmerbug_queen.description": "Defeat a Glimmerbug Queen, deep inside a Glimmerbug mound",
 
   "_comment": "--------------- Biomes ---------------",
   "biome.ethermist.abyssal_depths": "Abyssal Depths",
