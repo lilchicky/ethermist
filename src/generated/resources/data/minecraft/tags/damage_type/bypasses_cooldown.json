@@ -1,0 +1,16 @@
+{
+  "values": [
+    "ethermist:generic_magic_damage",
+    "ethermist:poison_magic_damage",
+    "ethermist:flame_magic_damage",
+    "ethermist:wither_magic_damage",
+    "ethermist:levitation_magic_damage",
+    "ethermist:witch_magic_damage",
+    "ethermist:heavy_magic_damage",
+    "ethermist:frozen_magic_damage",
+    "ethermist:glass_magic_damage",
+    "ethermist:glimmerbug_magic_damage",
+    "ethermist:forgemaster_heart_damage",
+    "ethermist:forgemaster_shot"
+  ]
+}

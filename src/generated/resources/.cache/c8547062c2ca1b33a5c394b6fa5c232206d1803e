@@ -1,0 +1,7 @@
+// 1.21.1	2026-12-13T19:32:52.9748951	Tags for minecraft:damage_type mod id ethermist
+0dbafe07ca5b0d4a340917f7e3dc2c85bdabd88c data/minecraft/tags/damage_type/bypasses_cooldown.json
+719fe87ef225d51df490fa3ae87c19934956fcc4 data/minecraft/tags/damage_type/is_fire.json
+3e4beb01d9b39c84d91d5512c348d7c7fe17d1fd data/minecraft/tags/damage_type/is_freezing.json
+beca239df96442c4f758bd2078d07a2641745a0b data/neoforge/tags/damage_type/is_environment.json
+0dbafe07ca5b0d4a340917f7e3dc2c85bdabd88c data/neoforge/tags/damage_type/is_magic.json
+d7bdf0f92240687a5bf0bbef0907cfca132e8a00 data/neoforge/tags/damage_type/is_physical.json
