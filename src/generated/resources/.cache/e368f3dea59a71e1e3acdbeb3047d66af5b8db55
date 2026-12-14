@@ -1,4 +1,4 @@
-// 1.21.1	2026-11-04T16:59:01.72194	Tags for minecraft:worldgen/biome mod id ethermist
+// 1.21.1	2026-12-13T21:55:11.295101	Tags for minecraft:worldgen/biome mod id ethermist
 f62bbf762a52ff7984210e7991881ce3fdd4e16b data/c/tags/worldgen/biome/is_aquatic.json
 37f01274772f8454d6fef00b4c79283c712dab2f data/c/tags/worldgen/biome/is_beach.json
 8d4e07e92d7fc809ac4140ef689bdee54d48ac9f data/c/tags/worldgen/biome/is_cold.json
@@ -30,3 +30,4 @@ ba89c05e45661fa0755f903aad353522c1679b4f data/ethermist/tags/worldgen/biome/has_
 50367ddd13a849269e57095427c1fd956f2b13de data/ethermist/tags/worldgen/biome/has_structure/has_sparkling_portal.json
 414e5b624f560b48e5a6a9e5044a431a0f557062 data/ethermist/tags/worldgen/biome/has_structure/has_stone_portal.json
 27e293b1c72491f9180af297038502aea8916c71 data/ethermist/tags/worldgen/biome/has_structure/has_timeworn_portal.json
+1ede3149b32974cd4ffdb19c8291688ef44d8305 data/ethermist/tags/worldgen/biome/is_ethermist.json

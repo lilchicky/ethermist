@@ -78,6 +78,7 @@ public class EMTags {
         public static final TagKey<Biome> HAS_STONE_PORTAL = mod("has_structure/has_stone_portal");
         public static final TagKey<Biome> HAS_TIMEWORN_PORTAL = mod("has_structure/has_timeworn_portal");
         public static final TagKey<Biome> HAS_ANCIENT_STONE_PORTAL = mod("has_structure/has_ancient_stone_portal");
+        public static final TagKey<Biome> IS_ETHERMIST = mod("is_ethermist");
 
         private static TagKey<Biome> mod(String path) {
             return TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, path));

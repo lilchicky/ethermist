@@ -193,6 +193,31 @@ public class EMBiomeTagProvider extends BiomeTagsProvider {
                 .addTag(Tags.Biomes.IS_SNOWY)
                 .addTag(Tags.Biomes.IS_ICY);
 
+        tag(EMTags.Biomes.IS_ETHERMIST)
+                .addAll(
+                        List.of(
+                                EMBiomes.ABYSSAL_DEPTHS,
+                                EMBiomes.ABYSSAL_FLATS,
+                                EMBiomes.AMBERWOOD_GROVE,
+                                EMBiomes.AMETHYST_GARDENS,
+                                EMBiomes.ANCIENT_FIELDS,
+                                EMBiomes.ANCIENT_FOREST,
+                                EMBiomes.BLOOMING_MEADOWS,
+                                EMBiomes.BURNING_CRAGS,
+                                EMBiomes.ERODED_BEACH,
+                                EMBiomes.FORGOTTEN_OCEAN,
+                                EMBiomes.FROSTPINE_FOREST,
+                                EMBiomes.FROZEN_EXPANSE,
+                                EMBiomes.GLIMMERING_ANCIENT_FOREST,
+                                EMBiomes.SLIMY_FOREST,
+                                EMBiomes.SLIMY_SWAMP,
+                                EMBiomes.SPARKLING_BEACH,
+                                EMBiomes.TIMEWORN_DESERT,
+                                EMBiomes.TWISTING_RIVER,
+                                EMBiomes.WINDY_PEAKS
+                        )
+                );
+
     }
 
 }
