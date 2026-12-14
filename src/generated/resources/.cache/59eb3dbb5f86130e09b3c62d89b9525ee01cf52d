@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T03:28:07.5541426	Loot Tables
+// 1.21.1	2026-12-13T18:29:33.6716986	Loot Tables
 772d7c71fa83b7b198878f799f7df15266b7a15c data/ethermist/loot_table/blocks/abyssal_mushroom.json
 04aeb72e120551ba8fd082574f83201d98bd2041 data/ethermist/loot_table/blocks/amberwood_button.json
 72a35d631a71c1b5e3f72122497e9da17f07bac2 data/ethermist/loot_table/blocks/amberwood_door.json
@@ -247,7 +247,7 @@ e5041630a2a3aa9c8ad4615a269b1fd581431d27 data/ethermist/loot_table/blocks/witch_
 20ed9417afb1f64d85414f6bb153aec17b4312be data/ethermist/loot_table/chests/forgemaster_battlements.json
 8b1a0449d40fe1ab42a96f3d426217efb33c1514 data/ethermist/loot_table/chests/forgemaster_common.json
 2844150ae5cba43923bbbb40186524ec5c2e172c data/ethermist/loot_table/chests/forgemaster_forge.json
-88c103f233dd1f98c30a7f00dd17d99666298d44 data/ethermist/loot_table/chests/forgemaster_kitchen.json
+ad7e874903a5d793d018837f752503155a7449c8 data/ethermist/loot_table/chests/forgemaster_kitchen.json
 cd0747634f2bd85d577ce5c4c4a434f737b3d298 data/ethermist/loot_table/chests/forgemaster_library.json
 8aeec27d851a4be859844884614a76b614c2d958 data/ethermist/loot_table/chests/forgemaster_rare.json
 b6bedb6b482e42c3909129c83279a786b9c36c3e data/ethermist/loot_table/chests/forgemaster_uncommon.json

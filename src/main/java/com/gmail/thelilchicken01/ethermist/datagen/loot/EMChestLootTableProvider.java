@@ -191,7 +191,7 @@ public class EMChestLootTableProvider implements LootTableSubProvider {
                                 .add(EMLootTableUtil.rangedDrop(EMItems.GLIMMERBUG_ABDOMEN, 1, 3, 1))
                                 .add(EMLootTableUtil.rangedDrop(EMItems.SOURDEW_SLICE, 1, 3, 1))
                                 .add(EMLootTableUtil.rangedDrop(EMItems.SOURDEW_SEEDS, 1, 3, 1))
-                                .add(EMLootTableUtil.rangedDrop(EMBlocks.ABYSSAL_MUSHROOM, 1, 3, 1))
+                                .add(EMLootTableUtil.rangedDrop(EMBlocks.SMALL_ABYSSAL_MUSHROOM, 1, 3, 1))
                 ).withPool(
                         LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1))
