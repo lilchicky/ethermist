@@ -69,7 +69,7 @@ public record AugmentSplitEnchant() implements IWandAugmentEffect {
 
         level.addFreshEntity(setShotInfo(shooter, shot, wand, wandItem, lifespan, isHoming, targetType, savedSpells));
 
-        for (int x = 1; x < spellLevel; x++) {
+        for (int x = 1; x <= spellLevel; x++) {
 
             WandProjectile leftShot = shotItem.createProjectile(level, shotStack, shooter, target);
             WandProjectile rightShot = shotItem.createProjectile(level, shotStack, shooter, target);
