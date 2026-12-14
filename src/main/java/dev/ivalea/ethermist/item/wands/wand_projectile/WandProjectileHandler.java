@@ -1,0 +1,277 @@
+package dev.ivalea.ethermist.item.wands.wand_projectile;
+
+import dev.ivalea.ethermist.enchantment.*;
+import dev.ivalea.ethermist.enchantment.*;
+import dev.ivalea.ethermist.util.EMAttributes;
+import dev.ivalea.ethermist.item.wands.WandItem;
+import dev.ivalea.ethermist.item.wands.WandUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+public class WandProjectileHandler {
+
+    // This "saves" the ID of every "spell" enchantment on the wand. This allows saving the spells to
+    // the shot, without having to iterate over the itemstack every time I want to check spells
+    // (especially useful for performance on tick related spells).
+    private static List<WandProjectile.SpellEntry> saveSpellEntries(ItemStack wand) {
+
+        List<WandProjectile.SpellEntry> saved = new ArrayList<>();
+        EnchantmentHelper.runIterationOnItem(wand, (enchant, level) -> {
+            var spell = enchant.value().effects().get(EMEnchantComponents.WAND_SPELL_EFFECT.get());
+            if (spell != null) {
+                enchant.unwrapKey().ifPresent(key ->
+                        saved.add(new WandProjectile.SpellEntry(key.location(), level))
+                );
+            }
+        });
+
+        return List.copyOf(saved);
+
+    }
+
+    public static boolean processShot(Level level, LivingEntity shooter, ItemStack thisWand, WandItem wand,
+                                      @Nullable BlockPos pos, @Nullable Entity clickedEntity) {
+
+        // Get lifespan and projectile speed from wand
+        double newLifespan = WandUtil.getAttribute(shooter, EMAttributes.LIFESPAN);
+        float pSpeed = (float) WandUtil.getAttribute(shooter, EMAttributes.PROJECTILE_SPEED);
+
+        // Projectile flags
+        AtomicBoolean isHoming = new AtomicBoolean(false);
+        AtomicBoolean makesProjectile = new AtomicBoolean(true);
+
+        // Used to pass on if a projectile (or effect, like Kinetic Rush) was successfully
+        // finished/created, to trigger cooldown and shoot sound effects
+        AtomicBoolean hasShot = new AtomicBoolean(false);
+
+        // Wand shot item and shot item stack
+        WandShotItem shotItem = wand.getOrb().getShotItem();
+        ItemStack shotStack = new ItemStack(wand.getOrb().getShotItem());
+
+        // Handle wand target filtering
+        List<Class<?>> types = new ArrayList<>();
+        EnchantmentHelper.runIterationOnItem(thisWand, (enchant, enchantLevel) -> {
+            IWandExclusionEffect exclude = enchant.value().effects().get(EMEnchantComponents.WAND_EXCLUDE_EFFECT.get());
+            if (exclude != null) {
+                types.addAll(exclude.getExclusive());
+            }
+        });
+
+        // Find all nearby entities based on wand filters
+        List<Entity> nearby = WandUtil.getNearbyEntities(level, (int) (newLifespan * 10), shooter);
+        List<Entity> target = WandUtil.filterNearbyEntities(level, nearby, shooter, null, types);
+
+        // Special wand flags. Currently implemented for if wand is homing, and if it should create a projectile
+        // or not (like Kinetic Rush)
+        EnchantmentHelper.runIterationOnItem(thisWand, (enchant, enchantLevel) -> {
+            IWandAugmentEffect augment = enchant.value().effects().get(EMEnchantComponents.WAND_AUGMENT_EFFECT.get());
+            IWandSpellEffect spell = enchant.value().effects().get(EMEnchantComponents.WAND_SPELL_EFFECT.get());
+            if (augment != null) {
+                if (augment.doesProjectileHome()) {
+                    isHoming.set(true);
+                }
+                if (!augment.doesCreateProjectile(
+                        shooter,
+                        target,
+                        pos,
+                        clickedEntity,
+                        enchantLevel
+                )) {
+                    makesProjectile.set(false);
+                }
+            }
+            if (spell != null) {
+                if (!spell.doesCreateProjectile(
+                        shooter,
+                        target,
+                        pos,
+                        clickedEntity,
+                        enchantLevel
+                )) {
+                    makesProjectile.set(false);
+                }
+            }
+        });
+
+        // Attempt to run special shoot code from an augment. Only first special shot is ever used,
+        // if somehow a wand has multiple augments that change shooting.
+        // Also note the flag in augment.shoot() can be used to run special code on shoot, but still shoot the
+        // default projectile, like in the Focus augment.
+        EnchantmentHelper.runIterationOnItem(thisWand, (enchant, enchantLevel) -> {
+            IWandAugmentEffect augment = enchant.value().effects().get(EMEnchantComponents.WAND_AUGMENT_EFFECT.get());
+            if (augment != null) {
+                if (!hasShot.get() && augment.shoot(
+                        level,
+                        shooter,
+                        target,
+                        pSpeed,
+                        newLifespan,
+                        shotStack,
+                        wand,
+                        shotItem,
+                        thisWand,
+                        isHoming.get(),
+                        types,
+                        pos,
+                        clickedEntity,
+                        saveSpellEntries(thisWand),
+                        enchantLevel)) {
+                    hasShot.set(true);
+                }
+            }
+        });
+
+        // If there was no special shot fired, and the wand should create a projectile, then run a default shoot method.
+        if (!hasShot.get() && makesProjectile.get()) {
+            WandShotHandler.shoot(
+                    level,
+                    shooter,
+                    target,
+                    pSpeed,
+                    newLifespan,
+                    shotStack,
+                    wand, shotItem,
+                    thisWand,
+                    isHoming.get(),
+                    types,
+                    saveSpellEntries(thisWand)
+            );
+            hasShot.set(true);
+        }
+
+        // Run any special spell effects on shoot (right click), like Kinetic Rush
+        EnchantmentHelper.runIterationOnItem(thisWand, (enchant, enchantLevel) -> {
+            IWandSpellEffect spell = enchant.value().effects().get(EMEnchantComponents.WAND_SPELL_EFFECT.get());
+            if (spell != null) {
+                if (spell.onShoot(level, shooter)) {
+                    hasShot.set(true);
+                }
+            }
+        });
+
+        // Add cooldown to wand
+        if (hasShot.get() && shooter instanceof Player player) {
+            player.getCooldowns().addCooldown(wand, (int) (WandUtil.getAttribute(player, EMAttributes.COOLDOWN) * 20));
+        }
+
+        return hasShot.get();
+
+    }
+
+    public static void processHitEntity(Level level, Entity shooter, Entity target, WandShotItem shotItem, WandProjectile shot, Vec3 hitPos) {
+
+        if (shot.isOnFire() || shot.canIgnite) target.setRemainingFireTicks(100);
+
+        int lastHurtResistant = target.invulnerableTime;
+        target.invulnerableTime = 0;
+
+        DamageSource damageSource = new DamageSource(
+                level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(shot.damageType),
+                shot,
+                shooter,
+                hitPos
+        );
+
+        boolean damaged;
+        if (target != shooter) {
+            boolean inExcludedClass = shot.targetType != null && !shot.targetType.isEmpty()
+                    && shot.targetType.stream().anyMatch(cls -> cls.isInstance(target));
+
+            boolean canBeHurt = !inExcludedClass && !(target instanceof OwnableEntity tamed && tamed.getOwnerUUID() != null);
+
+            damaged = canBeHurt && target.hurt(damageSource, (float) shot.damage);
+        } else {
+            damaged = false;
+        }
+
+        if (damaged) {
+
+            // Knockback Math
+            if (shot.knockbackStrength != 0 && target.isPushable()) {
+                Vec3 vec = shot.getDeltaMovement().multiply(1, 0, 1).normalize().scale(shot.knockbackStrength * 0.1);
+                if (vec.lengthSqr() > 0) {
+                    target.push(vec.x, 0.1, vec.z);
+                }
+            }
+
+            // Wand Specific Modifiers
+            WandSpellHandler.processWandModifiers(shotItem, target, shooter, shot);
+            WandSpellHandler.processSpells(level, shooter, target, null, shot);
+
+        } else {
+            target.invulnerableTime = lastHurtResistant;
+        }
+
+    }
+
+    public static void processHit(Level level, Entity shooter, Vec3 pos, HitResult result, WandProjectile shot) {
+
+        if (result.getType() == HitResult.Type.ENTITY) {
+            EntityHitResult entityResult = (EntityHitResult) result;
+            Entity target = entityResult.getEntity();
+            WandShotItem shotItem = (WandShotItem) shot.getItem().getItem();
+
+            processHitEntity(level, shooter, target, shotItem, shot, pos);
+        } else if (result.getType() == HitResult.Type.BLOCK) {
+            BlockHitResult blockResult = (BlockHitResult) result;
+            BlockPos hitPos = blockResult.getBlockPos();
+            WandSpellHandler.processSpells(level, shooter, null, hitPos, shot);
+        }
+
+        /*
+                        UPDATE THIS TO NOT BE HARDCODED!!
+         */
+        if (!shot.hasSpell(EMEnchantments.SEISMIC_SURGE.location())) {
+            if (!level.isClientSide() && (!shot.noPhysics || result.getType() != HitResult.Type.BLOCK)) {
+                shot.remove(Entity.RemovalReason.KILLED);
+            }
+        }
+
+    }
+
+    public static void processTick(WandProjectile shot, double threshold, int ticksSinceFired, int tick,
+                                   List<? extends Entity> target) {
+
+        if (!shot.level().isClientSide() && (ticksSinceFired > shot.lifetime ||
+                (shot.getDeltaMovement().lengthSqr() < threshold))) {
+            shot.remove(Entity.RemovalReason.KILLED);
+        }
+
+        WandSpellHandler.processSpellTick(shot, tick, target);
+
+        if (!shot.level().isClientSide() && ticksSinceFired > 5 && shot.isHoming) {
+
+            for (Entity entity : target) {
+
+                if (entity.isAlive()) {
+                    Vec3 currentPos = shot.getPosition(1.0f);
+                    Vec3 targetPos = entity.getPosition(1.0f).add(0.0, entity.getEyeHeight() * 0.5, 0.0);
+                    Vec3 newVector = targetPos.subtract(currentPos).normalize();
+
+                    shot.setDeltaMovement(newVector);
+                }
+
+            }
+
+        }
+
+    }
+
+}

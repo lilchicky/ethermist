@@ -1,0 +1,34 @@
+package dev.ivalea.ethermist.item.wands.wand_orb_effects;
+
+import dev.ivalea.ethermist.item.wands.wand_projectile.WandProjectile;
+import dev.ivalea.ethermist.item.wands.wand_projectile.WandShotItem;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.crafting.Ingredient;
+
+import java.util.function.Supplier;
+
+public interface IWandOrb {
+
+    float getDurabilityMult();
+    int getEnchantability();
+    float getLifespanSeconds();
+    int getSpellDamage();
+    float getInaccuracy();
+    float getProjectileSpeed();
+    boolean getCanIgnite();
+    float getKnockback();
+    int getCooldown();
+    WandShotItem getShotItem();
+    ResourceKey<DamageType> getDamageType();
+    float[] getTrailColor();
+    Supplier<Ingredient> getRepairItem();
+    SoundEvent getShootSound();
+    Component getTooltip();
+
+    void apply(WandShotItem shotItem, Entity target, Entity shooter, WandProjectile shot);
+
+}

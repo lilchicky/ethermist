@@ -1,0 +1,81 @@
+package dev.ivalea.ethermist.enchantment.augment_enchants;
+
+import dev.ivalea.ethermist.enchantment.IWandAugmentEffect;
+import dev.ivalea.ethermist.item.wands.WandItem;
+import dev.ivalea.ethermist.item.wands.wand_projectile.WandProjectile;
+import dev.ivalea.ethermist.item.wands.wand_projectile.WandShotItem;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+import static dev.ivalea.ethermist.item.wands.wand_projectile.WandShotHandler.setShotInfo;
+
+public record AugmentAOEEnchant() implements IWandAugmentEffect {
+
+    public static final MapCodec<AugmentAOEEnchant> CODEC = MapCodec.unit(AugmentAOEEnchant::new);
+
+    @Override
+    public MapCodec<? extends IWandAugmentEffect> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean shoot(
+            Level level,
+            LivingEntity shooter,
+            @Nullable List<? extends Entity> target,
+            float pSpeed,
+            double lifespan,
+            ItemStack shotStack,
+            WandItem wand,
+            WandShotItem shotItem,
+            ItemStack wandItem,
+            boolean isHoming,
+            List<Class<?>> targetType,
+            @Nullable BlockPos pos,
+            @Nullable Entity clickedEntity,
+            List<WandProjectile.SpellEntry> savedSpells,
+            int spellLevel) {
+
+        float wedges = (360.0f / (spellLevel * 3));
+        int index = 0;
+
+        WandProjectile shot;
+
+        for (int x = 0; x < spellLevel * 3; x++) {
+
+            if (target != null && !target.isEmpty()) {
+                shot = shotItem.createProjectile(level, shotStack, shooter, List.of(target.get(index)));
+                index++;
+
+                if (index >= target.size()) {
+                    index = 0;
+                }
+            }
+            else {
+                shot = shotItem.createProjectile(level, shotStack, shooter, target);
+            }
+
+            shot.shootFromRotation(
+                    shooter,
+                    0.0f,
+                    shooter.getYHeadRot() + (x * wedges),
+                    0.0f,
+                    pSpeed,
+                    0.0f);
+
+            shot.setPos(shot.getX(), shooter.getEyeHeight() * 0.8 + shooter.getY(), shot.getZ());
+
+            level.addFreshEntity(setShotInfo(shooter, shot, wand, wandItem, lifespan, isHoming, targetType, savedSpells));
+
+        }
+
+        return true;
+    }
+}
