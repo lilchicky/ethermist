@@ -36,6 +36,10 @@ public class EMLootTables {
 
     public static final ResourceKey<LootTable> GLIMMERBUG_COMMON = chest("glimmerbug_common");
 
+    public static final ResourceKey<LootTable> HOUSE_RUINS_COMMON = chest("house_ruins_common");
+    public static final ResourceKey<LootTable> HOUSE_RUINS_UNCOMMON = chest("house_ruins_uncommon");
+    public static final ResourceKey<LootTable> HOUSE_RUINS_RARE = chest("house_ruins_rare");
+
     // Injections
     public static final ResourceKey<LootTable> WITCH_ORB_TO_WITCH = inject("witch_orb/witch_orb_to_witch");
     public static final ResourceKey<LootTable> WITCH_ORB_TO_PILLAGER_OUTPOST = inject("witch_orb/witch_orb_to_pillager_outpost");

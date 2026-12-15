@@ -254,6 +254,21 @@ public class EMChestLootTableProvider implements LootTableSubProvider {
         );
 
         writer.accept(
+                EMLootTables.HOUSE_RUINS_COMMON,
+                LootTable.lootTable()
+        );
+
+        writer.accept(
+                EMLootTables.HOUSE_RUINS_UNCOMMON,
+                LootTable.lootTable()
+        );
+
+        writer.accept(
+                EMLootTables.HOUSE_RUINS_RARE,
+                LootTable.lootTable()
+        );
+
+        writer.accept(
                 EMLootTables.STONE_RUINS_SIMPLE,
                 LootTable.lootTable().withPool(
                         LootPool.lootPool()
