@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_forgemaster_eye": {
+    "has_slimy_allium": {
       "conditions": {
         "items": [
           {
-            "items": "ethermist:forgemaster_eye"
+            "items": "ethermist:slimy_allium"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:budding_amethyst"
+        "recipe": "ethermist:slime_ball_from_slimy_allium"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_forgemaster_eye"
+      "has_slimy_allium"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:budding_amethyst"
+      "ethermist:slime_ball_from_slimy_allium"
     ]
   }
 }

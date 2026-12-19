@@ -711,7 +711,8 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .pattern("aa")
                 .pattern("aa")
                 .define('a', EMBlocks.SLIMY_ALLIUM.get())
-                .unlockedBy("has_slimy_allium", has(EMBlocks.SLIMY_ALLIUM)).save(output);
+                .unlockedBy("has_slimy_allium", has(EMBlocks.SLIMY_ALLIUM))
+                .save(output, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "slime_ball_from_slimy_allium"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.CHARCOAL, 1)
                 .requires(EMBlocks.CHARRED_SAPLING.get())
@@ -770,7 +771,7 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.IRON_INGOT, 8)
                 .requires(EMItems.FORGEMASTER_EYE.get())
                 .unlockedBy("has_forgemaster_eye", has(EMItems.FORGEMASTER_EYE))
-                .save(output);
+                .save(output, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "iron_ingot_from_forgemaster_eye"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.BUDDING_AMETHYST, 1)
                 .pattern("aaa")
@@ -779,7 +780,7 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
                 .define('b', EMItems.FORGEMASTER_EYE)
                 .define('a', Items.AMETHYST_BLOCK)
                 .unlockedBy("has_forgemaster_eye", has(EMItems.FORGEMASTER_EYE))
-                .save(output);
+                .save(output, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "budding_amethyst_from_forgemaster_heart"));
 
         /*
         ---------- Ores ----------

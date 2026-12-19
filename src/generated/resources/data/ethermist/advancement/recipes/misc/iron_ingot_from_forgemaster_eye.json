@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_slimy_allium": {
+    "has_forgemaster_eye": {
       "conditions": {
         "items": [
           {
-            "items": "ethermist:slimy_allium"
+            "items": "ethermist:forgemaster_eye"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:slime_ball"
+        "recipe": "ethermist:iron_ingot_from_forgemaster_eye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_slimy_allium"
+      "has_forgemaster_eye"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:slime_ball"
+      "ethermist:iron_ingot_from_forgemaster_eye"
     ]
   }
 }
