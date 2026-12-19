@@ -235,14 +235,7 @@ public class WandProjectileHandler {
             WandSpellHandler.processSpells(level, shooter, null, hitPos, shot);
         }
 
-        /*
-                        UPDATE THIS TO NOT BE HARDCODED!!
-         */
-        if (!shot.hasSpell(EMEnchantments.SEISMIC_SURGE.location())) {
-            if (!level.isClientSide() && (!shot.noPhysics || result.getType() != HitResult.Type.BLOCK)) {
-                shot.remove(Entity.RemovalReason.KILLED);
-            }
-        }
+        shot.remove(Entity.RemovalReason.KILLED);
 
     }
 
