@@ -747,7 +747,7 @@ public class EMRecipeProvider extends RecipeProvider implements IConditionBuilde
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 6)
                 .requires(EMItems.KARAKA_ANTLER.get())
                 .unlockedBy("has_karaka_antler", has(EMItems.KARAKA_ANTLER))
-                .save(output);
+                .save(output, ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "karaka_antler_to_bonemeal"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, EMBlocks.WANDFORGING_TABLE, 1)
                 .pattern("aa")
