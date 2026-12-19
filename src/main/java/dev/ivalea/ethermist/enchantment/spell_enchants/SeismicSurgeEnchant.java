@@ -35,10 +35,6 @@ public class SeismicSurgeEnchant implements IWandSpellEffect {
             float playerBreakStrength = (float)((Math.pow(shot.getDamage() + spellLevel, 2)) / 18);
             if (block.defaultDestroyTime() <= playerBreakStrength && block.defaultDestroyTime() > 0.0f) {
                 level.destroyBlock(hitPos, true, shooter);
-                shot.remove(Entity.RemovalReason.KILLED);
-            }
-            else {
-                shot.remove(Entity.RemovalReason.KILLED);
             }
         } else {
             if (target instanceof LivingEntity livingTarget) {

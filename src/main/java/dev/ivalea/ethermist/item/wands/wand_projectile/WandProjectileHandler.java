@@ -235,7 +235,7 @@ public class WandProjectileHandler {
             WandSpellHandler.processSpells(level, shooter, null, hitPos, shot);
         }
 
-        shot.remove(Entity.RemovalReason.KILLED);
+        shot.tickPierce();
 
     }
 

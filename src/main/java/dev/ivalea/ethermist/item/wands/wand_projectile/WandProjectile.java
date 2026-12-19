@@ -128,6 +128,7 @@ public class WandProjectile extends AbstractHurtingProjectile implements ItemSup
         compound.putInt("damage", damage);
         compound.putInt("lifetime", lifetime);
         compound.putBoolean("can_ignite", canIgnite);
+        compound.putInt("pierce", pierce);
         if (knockbackStrength != 0) compound.putDouble("knockback", knockbackStrength);
         compound.put("item", this.getItem().save(this.registryAccess()));
 
@@ -152,6 +153,7 @@ public class WandProjectile extends AbstractHurtingProjectile implements ItemSup
         lifetime = compound.getInt("lifetime");
         canIgnite = compound.getBoolean("can_ignite");
         knockbackStrength = compound.getDouble("knockback");
+        pierce = compound.getInt("pierce");
         if (compound.contains("item", 10)) {
             this.setItem(ItemStack.parse(this.registryAccess(), compound.getCompound("Item")).orElse(this.getDefaultItem()));
         } else {
@@ -210,6 +212,21 @@ public class WandProjectile extends AbstractHurtingProjectile implements ItemSup
 
     public void setKnockbackStrength(double knockbackStrength) {
         this.knockbackStrength = knockbackStrength;
+    }
+
+    public void setPierce(int pierce) {
+        this.pierce = pierce;
+    }
+    public int getPierce() {
+        return this.pierce;
+    }
+
+    public void tickPierce() {
+        this.pierce--;
+
+        if (this.pierce <= 0) {
+            this.remove(RemovalReason.KILLED);
+        }
     }
 
     public void setShooter(Player shooter) { this.shooter = shooter; }
