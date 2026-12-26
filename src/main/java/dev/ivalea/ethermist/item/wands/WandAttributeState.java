@@ -175,7 +175,11 @@ public class WandAttributeState {
                 }
                 case MULT -> formattedAmount = "x" + FORMAT.format(amount);
             }
-            return Component.translatable("item.ethermist.wand_handle." + id, formattedAmount).withColor(color);
+            return Component.translatable(
+                    "item.ethermist.wand_handle.attribute",
+                    formattedAmount,
+                    Component.translatable(attribute.value().getDescriptionId())
+            ).withColor(color);
         }
 
     }
