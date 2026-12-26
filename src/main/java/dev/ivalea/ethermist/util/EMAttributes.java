@@ -3,12 +3,20 @@ package dev.ivalea.ethermist.util;
 import dev.ivalea.ethermist.Ethermist;
 import dev.ivalea.ethermist.item.WandAttributes;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EMAttributes {
+
+    public static final ResourceLocation BASE_WAND_COOLDOWN_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_cooldown");
+    public static final ResourceLocation BASE_WAND_DAMAGE_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_damage");
+    public static final ResourceLocation BASE_WAND_PROJECTILE_SPEED_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_projectile_speed");
+    public static final ResourceLocation BASE_WAND_KNOCKBACK_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_knockback");
+    public static final ResourceLocation BASE_WAND_PROJECTILE_LIFESPAN_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_projectile_lifespan");
+    public static final ResourceLocation BASE_WAND_ACCURACY_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "base_wand_accuracy");
 
     public static final DeferredRegister<Attribute> EM_ATTRIBUTES =
             DeferredRegister.create(BuiltInRegistries.ATTRIBUTE, Ethermist.MODID);

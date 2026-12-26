@@ -6,7 +6,6 @@ import dev.ivalea.ethermist.component.EMDataComponents;
 import dev.ivalea.ethermist.component.WandHandleEntry;
 import dev.ivalea.ethermist.component.WandOrbEntry;
 import dev.ivalea.ethermist.datagen.tags.EMTags;
-import dev.ivalea.ethermist.enchantment.*;
 import dev.ivalea.ethermist.enchantment.EMEnchantComponents;
 import dev.ivalea.ethermist.enchantment.IWandAugmentEffect;
 import dev.ivalea.ethermist.enchantment.IWandBaseEffect;
@@ -23,7 +22,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -58,15 +56,6 @@ import java.util.function.Predicate;
 public class WandItem extends Item implements IDyeableWandItem {
 
     private final DeferredHolder<WandOrb, WandOrb> WAND_ORB;
-
-    public static final ResourceLocation COOLDOWN_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "cooldown");
-    public static final ResourceLocation BASE_WAND_DAMAGE_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "wand_damage");
-    public static final ResourceLocation PROJECTILE_SPEED_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "projectile_speed");
-    public static final ResourceLocation WAND_KNOCKBACK_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "knockback");
-    public static final ResourceLocation LIFESPAN_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "lifespan");
-    public static final ResourceLocation ACCURACY_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "accuracy");
-    public static final ResourceLocation BLOCK_INTERACTION_RANGE_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "block_interaction_range");
-    public static final ResourceLocation ENTITY_INTERACTION_RANGE_ID = ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "entity_interaction_range");
 
     public WandItem(DeferredHolder<WandOrb, WandOrb> orb, DeferredHolder<WandHandle, WandHandle> handle) {
         super(new Item.Properties().stacksTo(1)

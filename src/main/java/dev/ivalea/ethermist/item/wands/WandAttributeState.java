@@ -84,12 +84,12 @@ public class WandAttributeState {
             float baseKnockback,
             float baseInaccuracy
     ) {
-        modifiers.add(new WandAttributeHolder("bonus_cooldown", EMAttributes.COOLDOWN, WandItem.COOLDOWN_ID, baseCooldownTicks / 20.0f, ADDITION));
-        modifiers.add(new WandAttributeHolder("bonus_damage", EMAttributes.WAND_DAMAGE, WandItem.BASE_WAND_DAMAGE_ID, baseDamage, ADDITION));
-        modifiers.add(new WandAttributeHolder("bonus_lifespan", EMAttributes.LIFESPAN, WandItem.LIFESPAN_ID, baseLifespanSeconds, ADDITION));
-        modifiers.add(new WandAttributeHolder("bonus_projectile_speed", EMAttributes.PROJECTILE_SPEED, WandItem.PROJECTILE_SPEED_ID, baseProjectileSpeed, ADDITION));
-        modifiers.add(new WandAttributeHolder("bonus_knockback", EMAttributes.WAND_KNOCKBACK, WandItem.WAND_KNOCKBACK_ID, baseKnockback, ADDITION));
-        modifiers.add(new WandAttributeHolder("bonus_accuracy", EMAttributes.ACCURACY, WandItem.ACCURACY_ID, 1.0f - (baseInaccuracy / 100), ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_cooldown", EMAttributes.COOLDOWN, EMAttributes.BASE_WAND_COOLDOWN_ID, baseCooldownTicks / 20.0f, ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_damage", EMAttributes.WAND_DAMAGE, EMAttributes.BASE_WAND_DAMAGE_ID, baseDamage, ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_lifespan", EMAttributes.LIFESPAN, EMAttributes.BASE_WAND_PROJECTILE_LIFESPAN_ID, baseLifespanSeconds, ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_projectile_speed", EMAttributes.PROJECTILE_SPEED, EMAttributes.BASE_WAND_PROJECTILE_SPEED_ID, baseProjectileSpeed, ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_knockback", EMAttributes.WAND_KNOCKBACK, EMAttributes.BASE_WAND_KNOCKBACK_ID, baseKnockback, ADDITION));
+        modifiers.add(new WandAttributeHolder("bonus_accuracy", EMAttributes.ACCURACY, EMAttributes.BASE_WAND_ACCURACY_ID, 1.0f - (baseInaccuracy / 100), ADDITION));
         return this;
     }
 

@@ -1,5 +1,6 @@
 package dev.ivalea.ethermist.enchantment.augment_enchants;
 
+import dev.ivalea.ethermist.Ethermist;
 import dev.ivalea.ethermist.item.wands.WandAttributeState;
 import dev.ivalea.ethermist.util.EMAttributes;
 import dev.ivalea.ethermist.enchantment.IWandAugmentEffect;
@@ -9,6 +10,7 @@ import dev.ivalea.ethermist.item.wands.wand_projectile.WandProjectile;
 import dev.ivalea.ethermist.item.wands.wand_projectile.WandShotItem;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,8 +21,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-import static dev.ivalea.ethermist.item.wands.WandItem.BLOCK_INTERACTION_RANGE_ID;
-import static dev.ivalea.ethermist.item.wands.WandItem.ENTITY_INTERACTION_RANGE_ID;
 import static dev.ivalea.ethermist.item.wands.wand_projectile.WandShotHandler.setShotInfo;
 
 public record AugmentMeteorEnchant() implements IWandAugmentEffect {
@@ -42,7 +42,7 @@ public record AugmentMeteorEnchant() implements IWandAugmentEffect {
                 new WandAttributeState.WandAttributeHolder(
                         "meteor_block_range",
                         Attributes.BLOCK_INTERACTION_RANGE,
-                        BLOCK_INTERACTION_RANGE_ID,
+                        ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "block_interaction_range"),
                         16,
                         WandAttributeState.Operation.ADDITION
                 )
@@ -52,7 +52,7 @@ public record AugmentMeteorEnchant() implements IWandAugmentEffect {
                 new WandAttributeState.WandAttributeHolder(
                         "meteor_entity_range",
                         Attributes.ENTITY_INTERACTION_RANGE,
-                        ENTITY_INTERACTION_RANGE_ID,
+                        ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "entity_interaction_range"),
                         16,
                         WandAttributeState.Operation.ADDITION
                 )
