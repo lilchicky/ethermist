@@ -25,7 +25,7 @@ public class WandAttributeState {
     // Used to modify an attribute if it exists, and add it if it doesn't.
     public void modifyState(WandAttributeHolder modifyingHolder) {
         for (WandAttributeHolder holder : modifiers) {
-            if (holder.getAttribute() != modifyingHolder.getAttribute()) continue;
+            if (holder.getAttributeId() != modifyingHolder.getAttributeId()) continue;
 
             holder.modifyAmount(modifyingHolder.getOperation(), modifyingHolder.getAmount());
             return;
@@ -153,6 +153,10 @@ public class WandAttributeState {
 
         public Holder<Attribute> getAttribute() {
             return this.attribute;
+        }
+
+        public ResourceLocation getAttributeId() {
+            return this.attributeId;
         }
 
         public Operation getOperation() {
