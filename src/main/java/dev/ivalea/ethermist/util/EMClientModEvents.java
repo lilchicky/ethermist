@@ -3,11 +3,9 @@ package dev.ivalea.ethermist.util;
 import dev.ivalea.ethermist.Ethermist;
 import dev.ivalea.ethermist.entity.EMEntityTypes;
 import dev.ivalea.ethermist.entity.client.renderer.*;
-import dev.ivalea.ethermist.entity.client.renderer.*;
-import dev.ivalea.ethermist.item.IDyeableWandItem;
+import dev.ivalea.ethermist.item.IWandHandleBase;
 import dev.ivalea.ethermist.item.wands.wand_handle_effects.IWandHandle;
 import dev.ivalea.ethermist.item.wands.wand_handle_effects.EMWandHandles;
-import dev.ivalea.ethermist.particle.*;
 import dev.ivalea.ethermist.particle.*;
 import dev.ivalea.ethermist.screen.EMMenuTypes;
 import dev.ivalea.ethermist.screen.WandforgingTableScreen;
@@ -72,7 +70,7 @@ public class EMClientModEvents {
             }
 
             else if (layer == 1) {
-                IWandHandle tier = ((IDyeableWandItem) stack.getItem()).getHandle(stack);
+                IWandHandle tier = ((IWandHandleBase) stack.getItem()).getHandle(stack);
 
                 boolean isWooden = tier.id().equals(EMWandHandles.WOODEN.getId());
 
@@ -91,7 +89,7 @@ public class EMClientModEvents {
         };
 
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item instanceof IDyeableWandItem) {
+            if (item instanceof IWandHandleBase) {
                 event.register(colorer, item);
             }
         }

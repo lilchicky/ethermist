@@ -3,7 +3,7 @@ package dev.ivalea.ethermist.entity.client.renderer.layers;
 import dev.ivalea.ethermist.Ethermist;
 import dev.ivalea.ethermist.entity.client.model.SiherekModel;
 import dev.ivalea.ethermist.entity.mobs.SiherekEntity;
-import dev.ivalea.ethermist.item.IDyeableWandItem;
+import dev.ivalea.ethermist.item.IWandHandleBase;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LightTexture;
@@ -27,7 +27,7 @@ public class SiherekGlowLayer extends RenderLayer<SiherekEntity, SiherekModel<Si
     @Override
     public void render(PoseStack poseStack, MultiBufferSource multiBufferSource, int i, SiherekEntity siherekEntity, float v, float v1, float v2, float v3, float v4, float v5) {
         ItemStack held = siherekEntity.getItemBySlot(EquipmentSlot.MAINHAND);
-        float[] wandColor = (!held.isEmpty() && held.getItem() instanceof IDyeableWandItem wand) ? wand.getTrailColor(held) : new float[] {1.0f, 1.0f, 1.0f};
+        float[] wandColor = (!held.isEmpty() && held.getItem() instanceof IWandHandleBase wand) ? wand.getTrailColor(held) : new float[] {1.0f, 1.0f, 1.0f};
 
         int finalColor =
                 (0xFF << 24)
@@ -36,7 +36,7 @@ public class SiherekGlowLayer extends RenderLayer<SiherekEntity, SiherekModel<Si
                 | ((int)(wandColor[2] * 255.0F));
 
         VertexConsumer vertex = multiBufferSource.getBuffer(
-                RenderType.eyes((!held.isEmpty() && held.getItem() instanceof IDyeableWandItem) ? GLOW_WHITE : GLOW_PURPLE)
+                RenderType.eyes((!held.isEmpty() && held.getItem() instanceof IWandHandleBase) ? GLOW_WHITE : GLOW_PURPLE)
         );
 
         getParentModel().renderToBuffer(

@@ -10,7 +10,7 @@ import dev.ivalea.ethermist.enchantment.EMEnchantComponents;
 import dev.ivalea.ethermist.enchantment.IWandAugmentEffect;
 import dev.ivalea.ethermist.enchantment.IWandBaseEffect;
 import dev.ivalea.ethermist.enchantment.IWandSpellEffect;
-import dev.ivalea.ethermist.item.IDyeableWandItem;
+import dev.ivalea.ethermist.item.IWandHandleBase;
 import dev.ivalea.ethermist.item.wands.wand_projectile.WandProjectileHandler;
 import dev.ivalea.ethermist.item.wands.wand_handle_effects.WandHandle;
 import dev.ivalea.ethermist.item.wands.wand_orb_effects.WandOrb;
@@ -53,7 +53,7 @@ import java.util.function.Predicate;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
-public class WandItem extends Item implements IDyeableWandItem {
+public class WandItem extends Item implements IWandHandleBase {
 
     private final DeferredHolder<WandOrb, WandOrb> WAND_ORB;
 

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
-public class HandleItem extends Item implements IDyeableWandItem {
+public class HandleItem extends Item implements IWandHandleBase {
 
     public HandleItem(DeferredHolder<WandHandle, WandHandle> handle) {
         super(new Properties().stacksTo(1)

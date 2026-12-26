@@ -9,7 +9,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
-public interface IDyeableWandItem {
+public interface IWandHandleBase {
 
     default WandHandle getHandle(ItemStack stack) {
         WandHandleEntry entry = stack.get(EMDataComponents.WAND_HANDLE.get());
