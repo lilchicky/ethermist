@@ -29,3 +29,19 @@ Please report all issues to the GitHub issue tracker. I will do my best to work 
 but I will most likely not see these if they are posted in comments.
 
 If this mod actually becomes popular enough, I will consider backports and ports to other modloaders.
+
+Developers
+==========
+Add to `repositories`:
+```groovy
+maven {
+    name = 'Ethermist'
+    url = uri('https://ivalea.dev/maven/releases')
+}
+```
+
+Add to `dependencies`:
+```groovy
+compileOnly "dev.ivalea.ethermist:ethermist:${project.ethermist_version}"
+localRuntime "dev.ivalea.ethermist:ethermist:${project.ethermist_version}"
+```
