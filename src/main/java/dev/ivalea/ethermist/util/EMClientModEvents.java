@@ -72,7 +72,7 @@ public class EMClientModEvents {
             else if (layer == 1) {
                 IWandHandle tier = ((IWandHandleBase) stack.getItem()).getHandle(stack);
 
-                boolean isWooden = tier.id().equals(EMWandHandles.WOODEN.getId());
+                boolean isWooden = tier.getId().equals(EMWandHandles.WOODEN.getId());
 
                 if (isWooden) {
                     return baseColor;

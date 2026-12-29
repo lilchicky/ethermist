@@ -10,9 +10,7 @@ import net.minecraft.network.chat.Component;
 
 public interface IWandHandle {
 
-    ResourceLocation id();
-
-    String getDescription();
+    ResourceLocation getId();
     float[] getHandleColor();
     Supplier<Ingredient> getRepairItem();
     List<Component> getModifierString();

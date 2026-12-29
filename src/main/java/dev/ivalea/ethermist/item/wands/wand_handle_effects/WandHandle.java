@@ -51,13 +51,8 @@ public final class WandHandle implements IWandHandle {
     }
 
     @Override
-    public ResourceLocation id() {
+    public ResourceLocation getId() {
         return id;
-    }
-
-    @Override
-    public String getDescription() {
-        return id.toString();
     }
 
     @Override
@@ -91,7 +86,9 @@ public final class WandHandle implements IWandHandle {
         final int color = 0xAAAAAA;
         List<Component> lines = new ArrayList<>();
 
-        lines.add(Component.translatable("item.ethermist.wand_handle.material").append(Component.translatable("item.ethermist.wand_handle.material." + id.toString())).withColor(color));
+        lines.add(Component.translatable("item.ethermist.wand_handle.material")
+                .append(Component.translatable("item." + id.getNamespace() + ".wand_handle.material." + id.getPath()))
+                .withColor(color));
 
         if (doesModify) {
             if (!attributeModifiers.isEmpty()) {

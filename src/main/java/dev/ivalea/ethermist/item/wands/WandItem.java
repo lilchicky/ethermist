@@ -238,7 +238,7 @@ public class WandItem extends Item implements IWandHandleBase {
         }
 
         lore.add(dyeableText);
-        lore.add(Component.translatable("item.ethermist." + BuiltInRegistries.ITEM.getKey(this).getPath() + ".desc").withColor(0xAAAAAA));
+        lore.add(Component.translatable("item." + BuiltInRegistries.ITEM.getKey(this).getNamespace() + "." + BuiltInRegistries.ITEM.getKey(this).getPath() + ".desc").withColor(0xAAAAAA));
 
         // For extra lines determined by equipped orb
         if (stack.getItem() instanceof WandItem wand) {
@@ -377,9 +377,13 @@ public class WandItem extends Item implements IWandHandleBase {
 
     @Override
     public Component getName(ItemStack stack) {
-        MutableComponent prefix = I18n.exists("item.ethermist.wand_handle.material." + getHandle(stack).getDescription() + ".wand") ?
-                Component.translatable("item.ethermist.wand_handle.material." + getHandle(stack).getDescription() + ".wand") :
-                Component.translatable("item.ethermist.wand_handle.material." + getHandle(stack).getDescription());
+        String stackNamespace = getHandle(stack).getId().getNamespace();
+        String stackPath = getHandle(stack).getId().getPath();
+
+        MutableComponent prefix = I18n.exists("item." + stackNamespace + ".wand_handle.material." + stackPath + ".wand") ?
+                Component.translatable("item." + stackNamespace + ".wand_handle.material." + stackPath + ".wand") :
+                Component.translatable("item." + stackNamespace + ".wand_handle.material." + stackPath);
+
         return prefix
                 .append(Component.literal(" "))
                 .append(Component.translatable(this.getDescriptionId(stack)));
