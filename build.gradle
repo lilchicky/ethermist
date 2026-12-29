@@ -5,6 +5,10 @@ plugins {
     id 'net.neoforged.moddev' version '1.0.23'
 }
 
+java {
+    withSourcesJar()
+}
+
 tasks.named('wrapper', Wrapper).configure {
     // Define wrapper values here so as to not have to always do so when updating gradlew.properties.
     // Switching this to Wrapper.DistributionType.ALL will download the full gradle sources that comes with
@@ -204,11 +208,16 @@ publishing {
     publications {
         register('mavenJava', MavenPublication) {
             from components.java
+
+            groupId = mod_group_id
+            artifactId = mod_id
+            version = mod_version
         }
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            name = 'staging'
+            url = layout.buildDirectory.dir('repo').get().asFile.toURI()
         }
     }
 }
