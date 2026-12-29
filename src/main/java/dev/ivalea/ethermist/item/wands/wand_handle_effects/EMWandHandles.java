@@ -29,7 +29,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("wooden", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "wooden"),
-                            "wooden",
                             List.of(),
                             new float[]{1f, 1f, 1f},
                             () -> Ingredient.of(ItemTags.PLANKS),
@@ -43,7 +42,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("emerald", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "emerald"),
-                            "emerald",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_lifespan",
@@ -65,7 +63,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("golden", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "golden"),
-                            "golden",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_damage",
@@ -87,7 +84,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("diamond", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "diamond"),
-                            "diamond",
                             List.of(),
                             new float[]{0.318f, 0.929f, 0.859f},
                             () -> Ingredient.of(Tags.Items.GEMS_DIAMOND),
@@ -103,7 +99,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("lapis", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "lapis"),
-                            "lapis",
                             List.of(),
                             new float[]{0.196f, 0.357f, 0.741f},
                             () -> Ingredient.of(Tags.Items.GEMS_LAPIS),
@@ -119,7 +114,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("nether_quartz", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "nether_quartz"),
-                            "nether_quartz",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_knockback",
@@ -141,7 +135,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("redstone", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "redstone"),
-                            "redstone",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_cooldown",
@@ -163,7 +156,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("glowstone", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "glowstone"),
-                            "glowstone",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_projectile_speed",
@@ -185,7 +177,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("prismarine", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "prismarine"),
-                            "prismarine",
                             List.of(
                                     new WandAttributeState.WandAttributeHolder(
                                             "modify_accuracy",
@@ -207,7 +198,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("netherite", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "netherite"),
-                            "netherite",
                             List.of(),
                             new float[]{0.32f, 0.32f, 0.32f},
                             () -> Ingredient.of(Tags.Items.INGOTS_NETHERITE),
@@ -220,7 +210,6 @@ public final class EMWandHandles {
             EM_WAND_HANDLES.register("karaka", () ->
                     new WandHandle(
                             ResourceLocation.fromNamespaceAndPath(Ethermist.MODID, "karaka"),
-                            "karaka",
                             List.of(
                                 new WandAttributeState.WandAttributeHolder(
                                         "modify_movement_speed",

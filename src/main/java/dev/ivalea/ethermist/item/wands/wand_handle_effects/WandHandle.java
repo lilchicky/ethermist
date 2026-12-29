@@ -14,7 +14,6 @@ import static net.neoforged.neoforge.common.extensions.IAttributeExtension.FORMA
 public final class WandHandle implements IWandHandle {
 
     private final ResourceLocation id;
-    private final String descriptionKey;
     private final List<WandAttributeState.WandAttributeHolder> attributeModifiers;
     private final float[] handleColor;
     private final Supplier<Ingredient> repairItem;
@@ -24,18 +23,16 @@ public final class WandHandle implements IWandHandle {
     private final double enchantMult;
 
     public WandHandle(ResourceLocation id,
-                      String descriptionKey,
                       List<WandAttributeState.WandAttributeHolder> effects,
                       float[] handleColor,
                       Supplier<Ingredient> repairItem,
                       boolean doesModify,
                       boolean doesBuffSpell) {
-        this(id, descriptionKey, effects, handleColor, repairItem, doesModify, doesBuffSpell,
+        this(id, effects, handleColor, repairItem, doesModify, doesBuffSpell,
                 1.0, 1.0);
     }
 
     public WandHandle(ResourceLocation id,
-                      String descriptionKey,
                       List<WandAttributeState.WandAttributeHolder> effects,
                       float[] handleColor,
                       Supplier<Ingredient> repairItem,
@@ -44,7 +41,6 @@ public final class WandHandle implements IWandHandle {
                       double durabilityMult,
                       double enchantabilityMult) {
         this.id = id;
-        this.descriptionKey = descriptionKey;
         this.attributeModifiers = effects;
         this.handleColor = handleColor.clone();
         this.repairItem = repairItem;
@@ -61,7 +57,7 @@ public final class WandHandle implements IWandHandle {
 
     @Override
     public String getDescription() {
-        return descriptionKey;
+        return id.toString();
     }
 
     @Override
@@ -95,7 +91,7 @@ public final class WandHandle implements IWandHandle {
         final int color = 0xAAAAAA;
         List<Component> lines = new ArrayList<>();
 
-        lines.add(Component.translatable("item.ethermist.wand_handle." + descriptionKey + ".desc").withColor(color));
+        lines.add(Component.translatable("item.ethermist.wand_handle.material").append(Component.translatable("item.ethermist.wand_handle.material." + id.toString())).withColor(color));
 
         if (doesModify) {
             if (!attributeModifiers.isEmpty()) {

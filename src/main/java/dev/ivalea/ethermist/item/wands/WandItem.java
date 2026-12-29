@@ -377,7 +377,10 @@ public class WandItem extends Item implements IWandHandleBase {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable("item.ethermist.wand_handle." + getHandle(stack).getDescription())
+        MutableComponent prefix = I18n.exists("item.ethermist.wand_handle.material." + getHandle(stack).getDescription() + ".wand") ?
+                Component.translatable("item.ethermist.wand_handle.material." + getHandle(stack).getDescription() + ".wand") :
+                Component.translatable("item.ethermist.wand_handle.material." + getHandle(stack).getDescription());
+        return prefix
                 .append(Component.literal(" "))
                 .append(Component.translatable(this.getDescriptionId(stack)));
     }
